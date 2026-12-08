@@ -3,56 +3,21 @@ import 'package:flutter/material.dart';
 import '../../../../core/entities/area.dart';
 import '../../../../core/theme/app_colors.dart';
 
-/// Pemilih lahan parkir; opsional untuk pengawas.
+/// Pemilih lahan parkir untuk petugas gerbang.
 class AreaPickerField extends StatelessWidget {
   const AreaPickerField({
     super.key,
     required this.areas,
     required this.selected,
-    required this.isSupervisor,
     required this.onSelected,
   });
 
   final List<Area> areas;
   final Area? selected;
-  final bool isSupervisor;
   final ValueChanged<Area?> onSelected;
 
   @override
   Widget build(BuildContext context) {
-    if (isSupervisor) {
-      return const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Pilih Lahan Parkir',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.2,
-              color: AppColors.spInk,
-            ),
-          ),
-          SizedBox(height: 8),
-          Row(
-            children: [
-              Icon(
-                Icons.info_outline_rounded,
-                size: 18,
-                color: AppColors.spInk3,
-              ),
-              SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Area dipilih saat bergabung shift petugas.',
-                  style: TextStyle(fontSize: 12, color: AppColors.spInk3),
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

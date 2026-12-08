@@ -2,12 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/di/providers.dart';
 import '../../../../../core/entities/area.dart';
+import '../../../../../core/entities/shift.dart';
 import '../../../../../core/failures/failure.dart';
 
 class AreasState {
   const AreasState({
     this.areas = const [],
-    this.openShiftCounts = const {},
+    this.openShifts = const [],
     this.isLoading = true,
     this.isSaving = false,
     this.failure,
@@ -15,19 +16,28 @@ class AreasState {
 
   final List<Area> areas;
 
-  /// Jumlah shift terbuka per lahan; lahan dengan shift terbuka tidak boleh
-  /// dinonaktifkan.
-  final Map<int, int> openShiftCounts;
+  /// Shift yang masih berjalan per lahan; satu lahan maksimal satu shift.
+  final List<Shift> openShifts;
   final bool isLoading;
   final bool isSaving;
   final Failure? failure;
 
   int get activeCount => areas.where((a) => a.isActive).length;
   int get inactiveCount => areas.where((a) => !a.isActive).length;
+  int get openShiftCount => openShifts.length;
+
+  Shift? openShiftOf(int areaId) {
+    for (final shift in openShifts) {
+      if (shift.parkingAreaId == areaId) return shift;
+    }
+    return null;
+  }
+
+  bool hasOpenShift(int areaId) => openShiftOf(areaId) != null;
 
   AreasState copyWith({
     List<Area>? areas,
-    Map<int, int>? openShiftCounts,
+    List<Shift>? openShifts,
     bool? isLoading,
     bool? isSaving,
     Failure? failure,
@@ -35,7 +45,7 @@ class AreasState {
   }) {
     return AreasState(
       areas: areas ?? this.areas,
-      openShiftCounts: openShiftCounts ?? this.openShiftCounts,
+      openShifts: openShifts ?? this.openShifts,
       isLoading: isLoading ?? this.isLoading,
       isSaving: isSaving ?? this.isSaving,
       failure: clearFailure ? null : failure ?? this.failure,
@@ -61,13 +71,9 @@ class AreasController extends Notifier<AreasState> {
             openOnly: true,
           );
       if (!ref.mounted) return;
-      final counts = <int, int>{};
-      for (final shift in shifts) {
-        counts[shift.parkingAreaId] = (counts[shift.parkingAreaId] ?? 0) + 1;
-      }
       state = state.copyWith(
         areas: areas,
-        openShiftCounts: counts,
+        openShifts: shifts,
         isLoading: false,
       );
     } on Failure catch (failure) {
@@ -110,9 +116,8 @@ class AreasController extends Notifier<AreasState> {
   /// Menolak penonaktifan bila masih ada shift terbuka: aturan ini juga
   /// dijaga backend, tetapi pesannya lebih jelas bila dicek lebih dulu.
   Future<String?> toggleActive(Area area) async {
-    final openShifts = state.openShiftCounts[area.id] ?? 0;
-    if (area.isActive && openShifts > 0) {
-      return 'Tutup $openShifts shift terbuka di lahan ini terlebih dahulu.';
+    if (area.isActive && state.hasOpenShift(area.id)) {
+      return 'Tutup shift terbuka di lahan ini terlebih dahulu.';
     }
 
     state = state.copyWith(isSaving: true, clearFailure: true);
@@ -120,6 +125,41 @@ class AreasController extends Notifier<AreasState> {
       await ref
           .read(areaRepositoryProvider)
           .update(area.id, isActive: !area.isActive);
+      await refresh();
+      return null;
+    } on Failure catch (failure) {
+      return failure.message;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isSaving: false);
+    }
+  }
+
+  /// Buka shift jaga untuk satu lahan; satu lahan hanya boleh satu shift.
+  Future<String?> openShift(Area area) async {
+    if (!area.isActive) {
+      return 'Lahan nonaktif tidak bisa dibuka shiftnya.';
+    }
+    if (state.hasOpenShift(area.id)) {
+      return 'Satu lahan hanya boleh punya satu shift terbuka.';
+    }
+
+    state = state.copyWith(isSaving: true, clearFailure: true);
+    try {
+      await ref.read(shiftRepositoryProvider).open(area.id);
+      await refresh();
+      return null;
+    } on Failure catch (failure) {
+      return failure.message;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isSaving: false);
+    }
+  }
+
+  /// Tutup shift dengan catatan wajib.
+  Future<String?> closeShift(Shift shift, String note) async {
+    state = state.copyWith(isSaving: true, clearFailure: true);
+    try {
+      await ref.read(shiftRepositoryProvider).close(shift.id, note: note);
       await refresh();
       return null;
     } on Failure catch (failure) {

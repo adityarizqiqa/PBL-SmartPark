@@ -9,7 +9,6 @@ import '../providers/login_controller.dart';
 import '../widgets/branding_header.dart';
 import '../widgets/login_card.dart';
 import '../widgets/login_footer.dart';
-import '../widgets/two_entry_paths_card.dart';
 
 /// Layar masuk petugas gerbang dan pengawas.
 ///
@@ -99,8 +98,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           .loadOptions(),
                     ),
                     const SizedBox(height: 24),
-                    const TwoEntryPathsCard(),
-                    const SizedBox(height: 28),
                     const LoginFooter(),
                   ],
                 ),

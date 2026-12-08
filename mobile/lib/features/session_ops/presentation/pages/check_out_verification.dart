@@ -357,13 +357,23 @@ extension _CheckOutVerification on _CheckOutPageState {
                               Container(
                                 color: const Color(0xFF213145),
                                 child: const Center(
-                                  child: SizedBox(
-                                    width: 32,
-                                    height: 32,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 3,
-                                      color: Colors.white54,
-                                    ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.photo_camera_outlined,
+                                        size: 32,
+                                        color: Colors.white38,
+                                      ),
+                                      SizedBox(height: 8),
+                                      Text(
+                                        'Menyiapkan kamera…',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.white54,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),

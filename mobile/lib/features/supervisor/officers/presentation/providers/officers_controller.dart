@@ -6,12 +6,16 @@ import '../../../../../core/failures/failure.dart';
 class OfficersState {
   const OfficersState({
     this.officers = const [],
+    this.onDutyOfficerIds = const <int>{},
     this.isLoading = true,
     this.isSaving = false,
     this.failure,
   });
 
   final List<Officer> officers;
+
+  /// Petugas yang punya penugasan jaga aktif (belum keluar).
+  final Set<int> onDutyOfficerIds;
   final bool isLoading;
   final bool isSaving;
   final Failure? failure;
@@ -20,8 +24,11 @@ class OfficersState {
   int get missingPasswordCount =>
       officers.where((o) => !o.hasPassword).length;
 
+  bool isOnDuty(int officerId) => onDutyOfficerIds.contains(officerId);
+
   OfficersState copyWith({
     List<Officer>? officers,
+    Set<int>? onDutyOfficerIds,
     bool? isLoading,
     bool? isSaving,
     Failure? failure,
@@ -29,6 +36,7 @@ class OfficersState {
   }) {
     return OfficersState(
       officers: officers ?? this.officers,
+      onDutyOfficerIds: onDutyOfficerIds ?? this.onDutyOfficerIds,
       isLoading: isLoading ?? this.isLoading,
       isSaving: isSaving ?? this.isSaving,
       failure: clearFailure ? null : failure ?? this.failure,
@@ -50,7 +58,31 @@ class OfficersController extends Notifier<OfficersState> {
             includeInactive: true,
           );
       if (!ref.mounted) return;
-      state = state.copyWith(officers: officers, isLoading: false);
+
+      // Penugasan jaga aktif = petugas sedang masuk. Kegagalan di sini tidak
+      // menggagalkan daftar: penjagaan utama tetap dilakukan backend.
+      final onDuty = <int>{};
+      try {
+        final shifts = await ref
+            .read(shiftRepositoryProvider)
+            .fetchShifts(openOnly: true);
+        for (final shift in shifts) {
+          for (final assignment in shift.assignments) {
+            if (assignment.leftAt == null) {
+              onDuty.add(assignment.officerId);
+            }
+          }
+        }
+      } on Failure {
+        // Abaikan; daftar petugas tetap bisa dipakai.
+      }
+      if (!ref.mounted) return;
+
+      state = state.copyWith(
+        officers: officers,
+        onDutyOfficerIds: onDuty,
+        isLoading: false,
+      );
     } on Failure catch (failure) {
       if (!ref.mounted) return;
       state = state.copyWith(isLoading: false, failure: failure);
@@ -87,8 +119,12 @@ class OfficersController extends Notifier<OfficersState> {
     return _update(officer.id, password: password);
   }
 
-  Future<String?> toggleActive(Officer officer) =>
-      _update(officer.id, isActive: !officer.isActive);
+  Future<String?> toggleActive(Officer officer) async {
+    if (officer.isActive && state.isOnDuty(officer.id)) {
+      return 'Petugas ini sedang masuk. Minta petugas keluar lebih dulu.';
+    }
+    return _update(officer.id, isActive: !officer.isActive);
+  }
 
   /// Petugas gerbang ↔ pengawas.
   Future<String?> changeRole(Officer officer) =>

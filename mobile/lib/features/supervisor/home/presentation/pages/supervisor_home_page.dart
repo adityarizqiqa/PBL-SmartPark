@@ -10,8 +10,7 @@ import '../../../../../core/widgets/spv_app_bar.dart';
 import '../providers/supervisor_home_controller.dart';
 
 /// Beranda Pengawas (SPV)
-/// Hub for the supervisor console: Kelola Lahan & Kelola Shift.
-/// Styled after the SPV screens in tmp/uiux/14-16.
+/// Hub for the supervisor console: Lahan & Shift, dan Petugas.
 ///
 /// Ringkasan operasional diambil dari backend (`/api/areas` dan
 /// `/api/shifts?open_only=true`) memakai token pengawas. Elemen yang tidak
@@ -20,13 +19,11 @@ class SupervisorHomePage extends ConsumerStatefulWidget {
   const SupervisorHomePage({
     super.key,
     required this.onOpenAreas,
-    required this.onOpenShifts,
     required this.onOpenOfficers,
     required this.onLogout,
   });
 
   final VoidCallback onOpenAreas;
-  final VoidCallback onOpenShifts;
   final VoidCallback onOpenOfficers;
   final VoidCallback onLogout;
 
@@ -258,20 +255,11 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
         ),
         _buildConsoleCard(
           context: context,
-          title: 'Kelola Lahan',
-          subtitle: 'Tambah, ubah & nonaktifkan lahan parkir',
+          title: 'Lahan & Shift',
+          subtitle: 'Lahan, shift jaga berjalan & riwayatnya',
           icon: Icons.map_rounded,
           colors: const [AppColors.spPrimary, AppColors.spPrimary700],
           onTap: widget.onOpenAreas,
-        ),
-        const SizedBox(height: 10),
-        _buildConsoleCard(
-          context: context,
-          title: 'Kelola Shift',
-          subtitle: 'Buka & tutup periode jaga per lahan',
-          icon: Icons.schedule_rounded,
-          colors: const [AppColors.spPrimary600, AppColors.spPrimary700],
-          onTap: widget.onOpenShifts,
         ),
         const SizedBox(height: 10),
         _buildConsoleCard(

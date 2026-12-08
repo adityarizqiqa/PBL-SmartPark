@@ -12,9 +12,17 @@ import '../widgets/session_detail_sheet.dart';
 
 /// Riwayat sesi parkir: pencarian, saringan status, dan paginasi.
 class HistoryPageView extends ConsumerStatefulWidget {
-  const HistoryPageView({super.key, required this.areaLabel, this.onLogout});
+  const HistoryPageView({
+    super.key,
+    required this.areaLabel,
+    this.onBack,
+    this.onLogout,
+  });
 
   final String areaLabel;
+
+  /// Kembali ke beranda petugas; null saat halaman dipakai di luar shell.
+  final VoidCallback? onBack;
 
   /// Keluar dari sesi; diteruskan shell agar tab ini tetap punya jalan
   /// keluar tanpa menduplikasi logika logout.
@@ -48,7 +56,7 @@ class _HistoryPageViewState extends ConsumerState<HistoryPageView> {
             constraints: const BoxConstraints(maxWidth: 460),
             child: Column(
               children: [
-                _TabAppBar(onLogout: widget.onLogout),
+                _TabAppBar(onBack: widget.onBack, onLogout: widget.onLogout),
                 Expanded(
                   child: RefreshIndicator(
                     color: AppColors.spPrimary,
@@ -120,14 +128,16 @@ class _HistoryPageViewState extends ConsumerState<HistoryPageView> {
 
 /// Bilah atas tab riwayat: lencana shift + tombol keluar bila disediakan.
 class _TabAppBar extends StatelessWidget {
-  const _TabAppBar({required this.onLogout});
+  const _TabAppBar({required this.onBack, required this.onLogout});
 
+  final VoidCallback? onBack;
   final VoidCallback? onLogout;
 
   @override
   Widget build(BuildContext context) {
     return PageAppBar(
       title: 'Riwayat Sesi',
+      onBack: onBack,
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

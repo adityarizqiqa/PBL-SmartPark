@@ -38,6 +38,13 @@ class CheckOutPage extends ConsumerStatefulWidget {
   final SessionDetail? initialSession;
   final void Function(SessionDetail closed)? onFinished;
 
+  /// Plat hasil scan pada halaman scan check-out; mengisi kolom plat keluar.
+  final String? scannedPlate;
+
+  /// Foto yang dipakai saat memindai plat; dipakai sebagai foto keluar agar
+  /// petugas tidak perlu memotret ulang di halaman verifikasi.
+  final String? scanPhotoPath;
+
   const CheckOutPage({
     super.key,
     this.officerName = '',
@@ -49,6 +56,8 @@ class CheckOutPage extends ConsumerStatefulWidget {
     this.checkInTime = '',
     this.initialSession,
     this.onFinished,
+    this.scannedPlate,
+    this.scanPhotoPath,
   });
 
   @override
@@ -97,10 +106,11 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _outPlateController = TextEditingController();
+    _outPlateController = TextEditingController(text: widget.scannedPlate ?? '');
     _outPlateController.addListener(_onOutPlateChanged);
     _nimFallbackController = TextEditingController(text: widget.nim);
-    _outPhotoPath = null;
+    _outPhotoPath = widget.scanPhotoPath;
+    _outPreviewing = widget.scanPhotoPath != null;
     _inPhotoBytes = null;
     _ktmChecked = false;
 
@@ -114,7 +124,9 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
       _hasSearched = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _loadInPhoto();
-        unawaited(_ensureOutCamera());
+        // Foto hasil scan sudah jadi foto keluar; kamera hanya dibuka bila
+        // petugas memilih memotret ulang.
+        if (!_outPreviewing) unawaited(_ensureOutCamera());
       });
       return;
     }
@@ -297,7 +309,10 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
   /// Inisialisasi kamera plat keluar sekali; menampilkan pratinjau live inline.
   Future<void> _ensureOutCamera() async {
     try {
-      if (_outCamera != null && _outCamReady) return;
+      if (_outCamera != null && _outCamReady) {
+        await _outCamera!.resumePreview();
+        return;
+      }
       final cameras = await availableCameras();
       if (!mounted) return;
       if (cameras.isEmpty) {
@@ -374,9 +389,9 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
       _outPreviewing = false;
       _outPhotoPath = null;
     });
-    try {
-      unawaited(_outCamera?.resumePreview().catchError((_) {}) ?? Future.value());
-    } catch (_) {}
+    // Foto hasil scan berbeda dari kamera inline: kamera baru dibuka saat
+    // petugas benar-benar meminta foto ulang.
+    unawaited(_ensureOutCamera());
   }
 
   /// Jalankan deteksi plat + OCR pada foto keluar, lalu isi kolom plat keluar.

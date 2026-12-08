@@ -22,7 +22,7 @@ class LoginFooter extends StatelessWidget {
             Text(
               'Keamanan Data Kampus Terenkripsi',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.25,
                 color: AppColors.spInk2,
@@ -35,7 +35,7 @@ class LoginFooter extends StatelessWidget {
           'SmartPark Official • Divisi K3L & Keamanan Kampus',
           textAlign: TextAlign.center,
           style: TextStyle(
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,
             color: AppColors.spInk3,

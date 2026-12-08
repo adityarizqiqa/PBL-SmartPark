@@ -16,7 +16,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                     Text(
                       'GERBANG POS MASUK',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                         color: AppColors.spPrimary600,
@@ -27,7 +27,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 22,
+                        fontSize: 24,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.3,
                         color: AppColors.spInk,
@@ -46,7 +46,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                 child: Text(
                   _createdSession != null ? 'Sesi #${_createdSession!.id}' : 'Sesi Baru',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary,
                   ),
@@ -90,7 +90,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 14,
+                                fontSize: 16,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.spPrimary,
                               ),
@@ -120,7 +120,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                           const Text(
                             'Siap Check-In',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spSuccessInk,
                             ),
@@ -152,7 +152,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.6,
                                 color: AppColors.spInk2,
@@ -164,7 +164,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 20,
+                                fontSize: 22,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.spInk,
                                 fontFamily: 'monospace',
@@ -188,7 +188,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             Text(
                               'Format NIM Valid',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spSuccessInk,
                               ),
@@ -215,7 +215,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                       const Text(
                         'PLAT KENDARAAN TERDETEKSI',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
                           color: Color(0xFFCBDBF5),
@@ -234,7 +234,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                           child: Text(
                             _plateNumber,
                             style: const TextStyle(
-                              fontSize: 32,
+                              fontSize: 34,
                               fontWeight: FontWeight.w900,
                               letterSpacing: 2.5,
                               color: Colors.white,
@@ -265,7 +265,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             const Text(
                               'WAKTU MASUK',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -282,7 +282,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                                 Text(
                                   _clockNow,
                                   style: const TextStyle(
-                                    fontSize: 14,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.spInk,
                                   ),
@@ -307,7 +307,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             const Text(
                               'POS',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -327,7 +327,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 14,
+                                      fontSize: 16,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.spInk,
                                     ),
@@ -365,7 +365,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                         child: Text(
                           'Identitas mahasiswa diverifikasi secara visual oleh petugas melalui KTM.',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF78350F),
                             height: 1.35,
@@ -394,7 +394,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                           child: Text(
                             _errorMessage!,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: AppColors.spDangerInk,
                             ),
@@ -431,7 +431,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                       : const Icon(Icons.check_circle_rounded, size: 22),
                   label: Text(
                     _isSubmitting ? 'Memproses Check-In...' : 'Konfirmasi Check-In',
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                 ),
 
@@ -449,7 +449,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                   icon: const Icon(Icons.edit_outlined, size: 18),
                   label: const Text(
                     'Ubah Data',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
                   ),
                 ),
               ],

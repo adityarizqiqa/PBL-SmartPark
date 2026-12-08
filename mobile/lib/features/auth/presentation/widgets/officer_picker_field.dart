@@ -28,7 +28,7 @@ class OfficerPickerField extends StatelessWidget {
             Text(
               'Nama Petugas',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.2,
                 color: AppColors.spInk,
@@ -37,7 +37,7 @@ class OfficerPickerField extends StatelessWidget {
             Text(
               'Wajib Diisi',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
                 color: AppColors.spPrimary600,
@@ -83,7 +83,7 @@ class OfficerPickerField extends StatelessWidget {
           ),
           hint: const Text(
             'Pilih nama petugas',
-            style: TextStyle(fontSize: 14, color: AppColors.spInk3),
+            style: TextStyle(fontSize: 16, color: AppColors.spInk3),
           ),
           items: [
             for (final officer in officers)
@@ -105,7 +105,7 @@ class OfficerPickerField extends StatelessWidget {
         const SizedBox(height: 6),
         const Text(
           'Pilih nama Anda. Peran menentukan menu yang muncul setelah masuk.',
-          style: TextStyle(fontSize: 12, color: AppColors.spInk3),
+          style: TextStyle(fontSize: 14, color: AppColors.spInk3),
         ),
       ],
     );
@@ -127,7 +127,7 @@ class _OfficerLabel extends StatelessWidget {
           child: Text(
             officer.name,
             style: const TextStyle(
-              fontSize: 15,
+              fontSize: 17,
               fontWeight: FontWeight.w600,
               color: AppColors.spInk,
             ),
@@ -145,7 +145,7 @@ class _OfficerLabel extends StatelessWidget {
             child: const Text(
               'SPV',
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 12,
                 fontWeight: FontWeight.w700,
                 color: AppColors.spPrimary600,
               ),

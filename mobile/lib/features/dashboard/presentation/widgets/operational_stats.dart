@@ -77,7 +77,7 @@ class OperationalStats extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk2,
                       ),
@@ -87,7 +87,7 @@ class OperationalStats extends StatelessWidget {
                   Text(
                     '${summary.parked} / ${summary.capacity} Slot',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spPrimary,
                     ),
@@ -162,7 +162,7 @@ class _StatCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk3,
                       ),
@@ -176,7 +176,7 @@ class _StatCard extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 24,
+                  fontSize: 26,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5,
                   color: valueColor,
@@ -192,7 +192,7 @@ class _StatCard extends StatelessWidget {
                 child: Text(
                   badgeText,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary600,
                   ),

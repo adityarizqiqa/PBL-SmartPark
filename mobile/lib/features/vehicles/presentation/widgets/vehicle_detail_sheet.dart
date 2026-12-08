@@ -94,7 +94,7 @@ class VehicleDetailSheet extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 18,
+                            fontSize: 20,
                             fontWeight: FontWeight.w800,
                             color: AppColors.spInk,
                           ),
@@ -123,7 +123,7 @@ class VehicleDetailSheet extends StatelessWidget {
                       Text(
                         'Sedang Parkir',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spSuccessInk,
                         ),
@@ -151,7 +151,7 @@ class VehicleDetailSheet extends StatelessWidget {
                       const Text(
                         'Durasi Berjalan',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.spInk3,
                         ),
@@ -159,7 +159,7 @@ class VehicleDetailSheet extends StatelessWidget {
                       Text(
                         Formatters.duration(vehicle.durationMinutes),
                         style: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 18,
                           fontWeight: FontWeight.w800,
                           color: AppColors.spPrimary,
                         ),

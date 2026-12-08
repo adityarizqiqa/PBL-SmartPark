@@ -33,7 +33,7 @@ class RecentActivitySection extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.6,
                     color: AppColors.spPrimary,
@@ -52,7 +52,7 @@ class RecentActivitySection extends StatelessWidget {
               child: const Text(
                 'Lihat Semua',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spPrimary600,
                 ),
@@ -145,7 +145,7 @@ class _ActivityCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: AppColors.spInk3,
                         ),
@@ -180,7 +180,7 @@ class _ActivityCard extends StatelessWidget {
                     Text(
                       time,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk2,
                       ),
@@ -195,7 +195,7 @@ class _ActivityCard extends StatelessWidget {
                     Text(
                       label,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: color,
                       ),
@@ -241,7 +241,7 @@ class _DirectionChip extends StatelessWidget {
           Text(
             isCheckIn ? 'Masuk' : 'Keluar',
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: foreground,
             ),
@@ -277,7 +277,7 @@ class PlateBadge extends StatelessWidget {
         plate,
         style: const TextStyle(
           fontFamily: 'RobotoMono',
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.5,
           color: Colors.white,

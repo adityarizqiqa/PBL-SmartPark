@@ -59,7 +59,7 @@ class LoginCard extends StatelessWidget {
                 child: Text(
                   'Aktivasi Sesi Pos Lahan',
                   style: TextStyle(
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spInk,
                   ),
@@ -125,7 +125,7 @@ class LoginCard extends StatelessWidget {
                           Text(
                             'Mulai Bertugas',
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 17,
                               fontWeight: FontWeight.w700,
                             ),
                           ),
@@ -158,7 +158,7 @@ class _LoadingBody extends StatelessWidget {
             Text(
               'Memuat data petugas & lahan...',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: FontWeight.w500,
                 color: AppColors.spInk3,
               ),
@@ -193,7 +193,7 @@ class _ErrorBody extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spDanger,
               ),

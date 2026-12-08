@@ -161,7 +161,7 @@ class _Heading extends StatelessWidget {
         const Text(
           'Kendaraan Sedang\nParkir',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
             height: 1.2,
@@ -179,7 +179,7 @@ class _Heading extends StatelessWidget {
             const SizedBox(width: 6),
             RichText(
               text: TextSpan(
-                style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+                style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
                 children: [
                   const TextSpan(text: 'Total '),
                   TextSpan(
@@ -235,7 +235,7 @@ class _FilterChip extends StatelessWidget {
             Text(
               'Semua ($total)',
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
@@ -273,7 +273,7 @@ class _SearchField extends StatelessWidget {
         decoration: InputDecoration(
           hintText: 'Cari NIM atau Plat Nomor...',
           hintStyle: const TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             fontWeight: FontWeight.w500,
             color: AppColors.spInk4,
           ),
@@ -423,7 +423,7 @@ class _ScanFab extends StatelessWidget {
                   Text(
                     'Scan Check-Out',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -431,7 +431,7 @@ class _ScanFab extends StatelessWidget {
                   Text(
                     'Buka validasi keluar',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spTint5,
                     ),

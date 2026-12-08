@@ -171,7 +171,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
             Text(
               'Ubah Nama Lahan',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.spInk,
               ),
@@ -182,7 +182,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
           controller: controller,
           autofocus: true,
           style: const TextStyle(
-            fontSize: 15,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: AppColors.spInk,
           ),
@@ -302,7 +302,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
         Text(
           'Lahan & Shift',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
             height: 1.2,
@@ -312,7 +312,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
         SizedBox(height: 6),
         Text(
           'Kelola lahan parkir sekaligus shift jaga yang sedang berjalan',
-          style: TextStyle(fontSize: 13, color: AppColors.spInk2),
+          style: TextStyle(fontSize: 15, color: AppColors.spInk2),
         ),
       ],
     );
@@ -373,7 +373,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
               color: valueColor,
@@ -383,7 +383,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
               color: AppColors.spInk3,
@@ -418,7 +418,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
               const Text(
                 'Tambah Lahan',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spInk,
                 ),
@@ -432,7 +432,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 child: const Text(
                   'BARU',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: AppColors.spInk2,
@@ -476,7 +476,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                   : const Icon(Icons.add_rounded, size: 20),
               label: const Text(
                 'Tambah Lahan',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -490,7 +490,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 child: Text(
                   'Kode lahan harus unik. Kode dinormalisasi menjadi huruf besar.',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     height: 1.4,
                     color: AppColors.spInk3,
                   ),
@@ -507,7 +507,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
     return Text(
       text,
       style: const TextStyle(
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.2,
         color: AppColors.spInk,
@@ -525,14 +525,14 @@ class _AreasPageState extends ConsumerState<AreasPage> {
       controller: controller,
       textCapitalization: textCapitalization,
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.spInk,
       ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
-          fontSize: 14,
+          fontSize: 16,
           color: AppColors.spInk4,
           fontWeight: FontWeight.w500,
         ),
@@ -570,7 +570,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                   const Text(
                     'Daftar Lahan',
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 18,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spInk,
                     ),
@@ -579,7 +579,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                   Text(
                     _loading ? 'Memuat…' : '${_areas.length} lahan terdaftar',
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spInk3,
                     ),
@@ -593,7 +593,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
               icon: const Icon(Icons.history_rounded, size: 16),
               label: const Text(
                 'Riwayat Shift',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.spPrimary700,
@@ -657,7 +657,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                     Text(
                       area.code,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
                         color: AppColors.spInk3,
@@ -667,7 +667,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                     Text(
                       area.name,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spInk,
                       ),
@@ -685,7 +685,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 child: Text(
                   area.isActive ? 'AKTIF' : 'NONAKTIF',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: area.isActive
@@ -708,7 +708,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 icon: const Icon(Icons.power_settings_new_rounded, size: 16),
                 label: const Text(
                   'Tutup Shift',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.spDanger,
@@ -729,7 +729,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
                 label: const Text(
                   'Buka Shift',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                 ),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.spPrimary,
@@ -816,7 +816,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                     ? 'Tidak ada shift aktif'
                     : 'Lahan nonaktif — tidak ada shift aktif',
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.3,
                   color: AppColors.spInk2,
@@ -858,7 +858,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                 child: Text(
                   'Shift aktif sejak ${Formatters.clock(shift.startedAt)} WIB',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
                     color: AppColors.spSuccessInk,
@@ -883,7 +883,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                       ? 'Belum ada petugas bergabung'
                       : 'Petugas: ${activeOfficers.join(', ')}',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.35,
                     color: AppColors.spSuccessInk,
                   ),
@@ -925,7 +925,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
             child: Text(
               'Lahan tidak pernah dihapus. Menonaktifkan lahan menyembunyikannya dari daftar pilih saat mulai bertugas, dan mencegah shift baru dibuka di lahan itu.',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.45,
                 color: AppColors.spInk2,
               ),
@@ -976,7 +976,7 @@ class _CloseShiftDialogState extends State<_CloseShiftDialog> {
             child: Text(
               'Tutup Shift',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.spInk,
               ),
@@ -993,7 +993,7 @@ class _CloseShiftDialogState extends State<_CloseShiftDialog> {
             Text(
               widget.areaLabel,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spInk3,
               ),
@@ -1003,7 +1003,7 @@ class _CloseShiftDialogState extends State<_CloseShiftDialog> {
               controller: _controller,
               autofocus: true,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spInk,
               ),

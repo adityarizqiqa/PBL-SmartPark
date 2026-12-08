@@ -93,7 +93,7 @@ class ShiftActiveBadge extends StatelessWidget {
           Text(
             'Shift Aktif',
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w700,
               color: AppColors.spSuccessInk,
             ),

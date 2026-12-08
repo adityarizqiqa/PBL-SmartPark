@@ -51,7 +51,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 22,
                     fontWeight: FontWeight.w900,
                     letterSpacing: -0.3,
                     color: isMatched ? AppColors.spInkStrong : AppColors.spDangerInk,
@@ -63,7 +63,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       ? 'Plat kendaraan keluar sesuai dengan data rekaman saat check-in.'
                       : 'Karakter plat nomor keluar berbeda dengan rekaman check-in. Perlu verifikasi manual petugas.',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     height: 1.35,
                     color: isMatched ? AppColors.spPrimary800 : AppColors.spDangerInk,
                   ),
@@ -108,7 +108,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5,
                           color: AppColors.spPrimary,
@@ -128,7 +128,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                 child: const Text(
                   'Kamera HP',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spInk2,
                   ),
@@ -163,7 +163,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.spPrimary600,
                               ),
@@ -173,7 +173,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                           Text(
                             _checkInTime,
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk2,
                             ),
@@ -220,7 +220,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                 child: const Text(
                                   'Foto Saat Masuk',
                                   style: TextStyle(
-                                    fontSize: 8,
+                                    fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
                                   ),
@@ -246,7 +246,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                             const Text(
                               'Plat Check-In',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: Color(0xFFCBDBF5),
                                 letterSpacing: 0.5,
                               ),
@@ -255,7 +255,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                             Text(
                               _checkInPlate,
                               style: const TextStyle(
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1.5,
                                 color: Colors.white,
@@ -294,7 +294,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: _isPlateMatched ? AppColors.spPrimary : AppColors.spDangerInk,
                               ),
@@ -304,7 +304,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                           Text(
                             _checkOutTime,
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk2,
                             ),
@@ -347,7 +347,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                   _outCamError!,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     color: Colors.white.withValues(alpha: 0.8),
                                     height: 1.4,
                                   ),
@@ -369,7 +369,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                       Text(
                                         'Menyiapkan kamera…',
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 14,
                                           color: Colors.white54,
                                         ),
                                       ),
@@ -397,7 +397,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                     Text(
                                       'Foto Saat Keluar',
                                       style: TextStyle(
-                                        fontSize: 9,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w600,
                                         color: Colors.white,
                                       ),
@@ -458,7 +458,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.spInk,
                                     ),
@@ -516,7 +516,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                             const Text(
                               'Plat Check-Out',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: Color(0xFFCBDBF5),
                                 letterSpacing: 0.5,
                               ),
@@ -527,7 +527,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                   ? _currentCheckOutPlate
                                   : 'TIDAK TERDETEKSI',
                               style: TextStyle(
-                                fontSize: 16,
+                                fontSize: 18,
                                 fontWeight:
                                     _isPlateMatched ? FontWeight.w800 : FontWeight.w900,
                                 letterSpacing: 1.5,
@@ -596,7 +596,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 14,
+                          fontSize: 16,
                           fontWeight: FontWeight.w800,
                           color: AppColors.spInk,
                         ),
@@ -615,7 +615,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                 child: Text(
                   _sessionId,
                   style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary800,
                   ),
@@ -677,7 +677,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                   'Verifikasi Manual Petugas',
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spDangerInk,
                   ),
@@ -688,7 +688,7 @@ extension _CheckOutVerification on _CheckOutPageState {
           const SizedBox(height: 6),
           const Text(
             'Plat berbeda dengan rekaman check-in. Untuk pelepasan manual, KTM wajib dicentang pada langkah di bawah dan catatan verifikasi fisik wajib diisi.',
-            style: TextStyle(fontSize: 12, color: AppColors.spInk2),
+            style: TextStyle(fontSize: 14, color: AppColors.spInk2),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -696,7 +696,7 @@ extension _CheckOutVerification on _CheckOutPageState {
             maxLines: 3,
             decoration: InputDecoration(
               hintText: 'Tuliskan catatan verifikasi (contoh: STNK asli cocok dengan NIM, plat belakang pudar)...',
-              hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+              hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
               filled: true,
               fillColor: AppColors.spTint1,
               border: OutlineInputBorder(
@@ -758,7 +758,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       Text(
                         'KTM telah diperiksa secara visual',
                         style: TextStyle(
-                          fontSize: 15,
+                          fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk,
                         ),
@@ -767,7 +767,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       Text(
                         'Pastikan KTM yang ditunjukkan sesuai dengan mahasiswa sebelum menyelesaikan Check-Out.',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           color: AppColors.spInk2,
                           height: 1.35,
                         ),
@@ -806,7 +806,7 @@ extension _CheckOutVerification on _CheckOutPageState {
           label: Text(
             _isSubmitting ? 'Memproses...' : 'Konfirmasi Check-Out',
             style: const TextStyle(
-              fontSize: 15,
+              fontSize: 17,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.3,
             ),
@@ -830,7 +830,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                 icon: const Icon(Icons.cancel_outlined, size: 16),
                 label: const Text(
                   'Tolak Keluar',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                 ),
               ),
             ),
@@ -847,7 +847,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                 icon: const Icon(Icons.delete_forever_outlined, size: 16),
                 label: const Text(
                   'Batalkan (Void)',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                 ),
               ),
             ),

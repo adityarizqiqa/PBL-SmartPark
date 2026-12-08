@@ -36,7 +36,7 @@ class ErrorBanner extends StatelessWidget {
             child: Text(
               message,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 color: AppColors.spDanger,
                 fontWeight: FontWeight.w600,
               ),

@@ -39,7 +39,7 @@ class HistoryBanner extends StatelessWidget {
               const Text(
                 'RIWAYAT SESI',
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spPrimary700,
@@ -58,7 +58,7 @@ class HistoryBanner extends StatelessWidget {
               const Text(
                 'Pos Operasional',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: AppColors.spInk2,
                 ),
@@ -74,7 +74,7 @@ class HistoryBanner extends StatelessWidget {
                   color: AppColors.spNavy,
                 ) ??
                 const TextStyle(
-                  fontSize: 20,
+                  fontSize: 22,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.3,
                   color: AppColors.spNavy,
@@ -86,7 +86,7 @@ class HistoryBanner extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.spSlate,
             ),
@@ -174,20 +174,24 @@ class _SummaryBox extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 9,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-              color: labelColor,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.2,
+                color: labelColor,
+              ),
             ),
           ),
           const SizedBox(height: 2),
           Text(
             value,
             style: TextStyle(
-              fontSize: 17,
+              fontSize: 19,
               fontWeight: FontWeight.w800,
               color: valueColor,
             ),
@@ -321,7 +325,7 @@ class _Chip extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: dense ? 11 : 12,
+                fontSize: dense ? 13 : 14,
                 fontWeight:
                     selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? Colors.white : AppColors.spSlate,
@@ -348,7 +352,7 @@ class HistorySearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 46,
+      constraints: const BoxConstraints(minHeight: 52),
       decoration: BoxDecoration(
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.md),
@@ -360,7 +364,7 @@ class HistorySearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: 'Cari NIM atau Plat Nomor...',
           hintStyle:
-              const TextStyle(fontSize: 13, color: AppColors.spInk4),
+              const TextStyle(fontSize: 15, color: AppColors.spInk4),
           prefixIcon: const Icon(
             Icons.search_rounded,
             size: 20,

@@ -33,7 +33,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
             const Text(
               'Check-Out Berhasil!',
               style: TextStyle(
-                fontSize: 20,
+                fontSize: 22,
                 fontWeight: FontWeight.w800,
                 color: AppColors.spInk,
               ),
@@ -43,7 +43,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
               'Sesi parkir kendaraan $plateText telah selesai. Palang keluar terbuka otomatis.',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 color: AppColors.spInk2,
                 height: 1.4,
               ),
@@ -65,11 +65,11 @@ extension _CheckOutDialogs on _CheckOutPageState {
                     children: [
                       const Text(
                         'NIM PEMILIK',
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.spInk2),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.spInk2),
                       ),
                       Text(
                         nimText,
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.spInk),
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.spInk),
                       ),
                     ],
                   ),
@@ -79,11 +79,11 @@ extension _CheckOutDialogs on _CheckOutPageState {
                     children: [
                       const Text(
                         'DURASI PARKIR',
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.spInk2),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.spInk2),
                       ),
                       Text(
                         durationText,
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.spPrimary),
+                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.spPrimary),
                       ),
                     ],
                   ),
@@ -93,11 +93,11 @@ extension _CheckOutDialogs on _CheckOutPageState {
                     children: [
                       Text(
                         'TARIF',
-                        style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.spInk2),
+                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.spInk2),
                       ),
                       Text(
                         'Rp 0 (Gratis)',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.spSuccessInk),
+                        style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.spSuccessInk),
                       ),
                     ],
                   ),
@@ -154,7 +154,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 child: Text(
                   'Konfirmasi Manual?',
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                 ),
               ),
             ],
@@ -165,7 +165,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
             children: [
               Text(
                 'Plat keluar $_currentCheckOutPlate berbeda dengan rekaman ${session.plateIn}. Pelepasan manual wajib disertai pemeriksaan KTM dan catatan verifikasi fisik.',
-                style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+                style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
               ),
               const SizedBox(height: 12),
               TextField(
@@ -173,7 +173,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 maxLines: 3,
                 decoration: InputDecoration(
                   hintText: 'Catatan verifikasi fisik wajib diisi...',
-                  hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                  hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                   filled: true,
                   fillColor: AppColors.spTint1,
                   border: OutlineInputBorder(
@@ -192,7 +192,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 Text(
                   confirmError,
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: AppColors.spDanger,
                   ),
@@ -252,7 +252,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 'Tolak Check-Out',
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spInk,
                 ),
@@ -266,7 +266,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
           children: [
             Text(
               'Sesi #${_session!.id} akan tetap aktif. Penolakan check-out dicatat sebagai event ke sistem.',
-              style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+              style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -274,7 +274,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
               maxLines: 3,
               decoration: InputDecoration(
                 hintText: 'Tuliskan alasan penolakan (contoh: STNK tidak cocok, plat mencurigakan)...',
-                hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                 filled: true,
                 fillColor: AppColors.spTint1,
                 border: OutlineInputBorder(
@@ -337,7 +337,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 'Batalkan Check-In (Void)',
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 18,
+                  fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spInk,
                 ),
@@ -351,7 +351,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
           children: [
             Text(
               'Membatalkan check-in akan membebaskan NIM ${_session!.nim} dan Plat ${_session!.plateIn} untuk digunakan kembali.',
-              style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+              style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -359,7 +359,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
               maxLines: 2,
               decoration: InputDecoration(
                 hintText: 'Tuliskan alasan pembatalan (contoh: salah input nomor plat/NIM)...',
-                hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                 filled: true,
                 fillColor: AppColors.spTint1,
                 border: OutlineInputBorder(

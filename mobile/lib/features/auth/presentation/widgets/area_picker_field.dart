@@ -27,7 +27,7 @@ class AreaPickerField extends StatelessWidget {
             Text(
               'Pilih Lahan Parkir',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.2,
                 color: AppColors.spInk,
@@ -38,7 +38,7 @@ class AreaPickerField extends StatelessWidget {
               child: Text(
                 'Diperlukan untuk petugas gerbang.',
                 textAlign: TextAlign.right,
-                style: TextStyle(fontSize: 11, color: AppColors.spInk3),
+                style: TextStyle(fontSize: 13, color: AppColors.spInk3),
               ),
             ),
           ],
@@ -86,7 +86,7 @@ class AreaPickerField extends StatelessWidget {
                 child: Text(
                   '${area.code} • ${area.name}',
                   style: const TextStyle(
-                    fontSize: 14,
+                    fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.spInk,
                   ),

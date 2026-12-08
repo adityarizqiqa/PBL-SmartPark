@@ -93,7 +93,7 @@ class SessionDetailSheet extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.w800,
                               color: AppColors.spInk,
                             ),
@@ -124,7 +124,7 @@ class SessionDetailSheet extends StatelessWidget {
                         const Text(
                           'Durasi Parkir',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.spInk3,
                           ),
@@ -132,7 +132,7 @@ class SessionDetailSheet extends StatelessWidget {
                         Text(
                           Formatters.duration(_durationMinutes),
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 18,
                             fontWeight: FontWeight.w800,
                             color: AppColors.spPrimary,
                           ),
@@ -166,7 +166,7 @@ class SessionDetailSheet extends StatelessWidget {
                           Text(
                             'Plat Keluar:',
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spDangerInk,
                             ),
@@ -224,7 +224,7 @@ class SessionDetailSheet extends StatelessWidget {
                   child: Text(
                     'Catatan: ${item.verificationNote}',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.spWarnInk,
                     ),

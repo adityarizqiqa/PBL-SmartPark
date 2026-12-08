@@ -39,7 +39,7 @@ class SmartParkBrand extends StatelessWidget {
                       'SmartPark',
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 15,
+                        fontSize: 17,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.3,
                         color: AppColors.spPrimary,
@@ -56,7 +56,7 @@ class SmartParkBrand extends StatelessWidget {
                 subtitle,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk3,
                 ),
@@ -84,7 +84,7 @@ class CampusTag extends StatelessWidget {
       child: const Text(
         'Campus',
         style: TextStyle(
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.spPrimary600,
         ),
@@ -110,7 +110,7 @@ class RolePill extends StatelessWidget {
       child: Text(
         label,
         style: const TextStyle(
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.spPrimary600,
         ),

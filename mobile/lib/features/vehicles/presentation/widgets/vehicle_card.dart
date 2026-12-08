@@ -71,7 +71,7 @@ class VehicleCard extends StatelessWidget {
                           const Text(
                             'NIM',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                               color: AppColors.spInk2,
@@ -82,7 +82,7 @@ class VehicleCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 15,
+                              fontSize: 17,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk,
                             ),
@@ -116,7 +116,7 @@ class VehicleCard extends StatelessWidget {
                     const Text(
                       'Durasi Berjalan',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.3,
                         color: AppColors.spInk2,
@@ -125,7 +125,7 @@ class VehicleCard extends StatelessWidget {
                     Text(
                       Formatters.duration(vehicle.durationMinutes),
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: AppColors.spPrimary,
                       ),
@@ -166,24 +166,29 @@ class VehicleCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: SizedBox(
-                  height: 44,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: OutlinedButton.icon(
                     onPressed: onDetail,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.spPrimary700,
                       side: const BorderSide(color: AppColors.spInfoBorder),
                       backgroundColor: AppColors.spTint3,
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                     ),
                     icon: const Icon(Icons.assignment_outlined, size: 16),
-                    label: const Text(
-                      'Detail Sesi',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                    label: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Detail Sesi',
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -191,16 +196,23 @@ class VehicleCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: SizedBox(
-                  height: 44,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: FilledButton.icon(
                     onPressed: onCheckOut,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                    ),
                     icon: const Icon(Icons.logout_rounded, size: 16),
-                    label: const Text(
-                      'Check-Out',
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                    label: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Check-Out',
+                        maxLines: 1,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -234,7 +246,7 @@ class _Meta extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spInk2,
@@ -245,7 +257,7 @@ class _Meta extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk,
                 ),
@@ -281,7 +293,7 @@ class _ParkedPill extends StatelessWidget {
           Text(
             'Sedang Parkir',
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.spSuccessInk,
             ),
@@ -323,7 +335,7 @@ class PlateBadge extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: TextStyle(
           fontFamily: 'RobotoMono',
-          fontSize: large ? 18 : 15,
+          fontSize: large ? 20 : 17,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.5,
           color: Colors.white,

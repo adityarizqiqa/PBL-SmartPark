@@ -39,7 +39,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                       child: const Text(
                         'LANGKAH 1 DARI 3',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 0.5,
                           color: Color(0xFF001D35),
@@ -54,7 +54,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                         Text(
                           'Scan KTM',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.spPrimary600,
                           ),
@@ -104,7 +104,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                     const Text(
                       'PETUGAS: ',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk2,
                       ),
@@ -112,7 +112,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                     Text(
                       widget.officerName,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spInk,
                       ),
@@ -123,7 +123,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                 const Text(
                   'Check-In Kendaraan',
                   style: TextStyle(
-                    fontSize: 20,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                     color: AppColors.spInk,
@@ -133,7 +133,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                 const Text(
                   'Arahkan QR Code pada KTM mahasiswa ke area pemindaian.',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     color: AppColors.spInk2,
                   ),
                 ),
@@ -193,7 +193,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 15,
                                 height: 1.4,
                               ),
                             ),
@@ -218,7 +218,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   label: const Text(
                                     'Coba Lagi',
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -242,7 +242,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   child: const Text(
                                     'Input Manual',
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -450,7 +450,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                 Text(
                                   text,
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
                                   ),
@@ -490,7 +490,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   Text(
                                     'Senter',
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: _flashlightOn ? Colors.amber : Colors.white,
                                     ),
@@ -531,7 +531,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   'Jarak 15 – 25 cm',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 10, color: Colors.white70),
+                                  style: TextStyle(fontSize: 12, color: Colors.white70),
                                 ),
                               ),
                             ],
@@ -559,7 +559,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'Kamera Aktif',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF6EE7B7),
                               ),
@@ -620,7 +620,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 15,
+                                fontSize: 17,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.spInk,
                               ),
@@ -651,7 +651,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                           const Text(
                             'Format NIM Valid',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spSuccessInk,
                             ),
@@ -684,7 +684,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.8,
                                 color: AppColors.spInk2,
@@ -696,7 +696,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 22,
+                                fontSize: 24,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 1,
                                 color: AppColors.spPrimary,
@@ -762,7 +762,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'WAKTU SCAN',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -771,7 +771,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             Text(
                               _clockNow,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -795,7 +795,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'POS MASUK',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -806,7 +806,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -830,7 +830,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'PETUGAS',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -841,7 +841,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -876,7 +876,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                         child: Text(
                           'Catatan: Identitas mahasiswa diverifikasi secara visual oleh petugas melalui KTM.',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF78350F),
                             height: 1.35,
@@ -908,7 +908,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                 Text(
                   'Lanjut Scan Plat',
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 17,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.3,
                   ),
@@ -940,7 +940,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                   icon: const Icon(Icons.refresh_rounded, size: 18),
                   label: const Text(
                     'Pindai Ulang',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -960,7 +960,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                   icon: const Icon(Icons.keyboard_outlined, size: 18),
                   label: const Text(
                     'Ketik NIM Manual',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),

@@ -34,7 +34,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.5,
                             color: Color(0xFF114976),
@@ -49,7 +49,7 @@ extension _CheckInStepPlate on _CheckInPageState {
               const Text(
                 'Langkah 2 dari 3',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spPrimary600,
                 ),
@@ -99,7 +99,7 @@ extension _CheckInStepPlate on _CheckInPageState {
           const Text(
             'Scan Plat Kendaraan',
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.3,
               color: AppColors.spInk,
@@ -108,7 +108,7 @@ extension _CheckInStepPlate on _CheckInPageState {
           const SizedBox(height: 2),
           const Text(
             'Arahkan kamera ke plat nomor kendaraan.',
-            style: TextStyle(fontSize: 14, color: AppColors.spInk2),
+            style: TextStyle(fontSize: 16, color: AppColors.spInk2),
           ),
 
           const SizedBox(height: 14),
@@ -158,7 +158,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                       _plateCamError!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         color: Colors.white.withValues(alpha: 0.8),
                         height: 1.4,
                       ),
@@ -295,7 +295,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                                 Text(
                                   _platePreviewing ? 'Pratinjau' : 'Foto Plat',
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Colors.white,
                                   ),
@@ -330,7 +330,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             Text(
                               'Auto-Focus Aktif',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),
@@ -392,7 +392,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                                     ? 'Kamera Smartphone Aktif'
                                     : 'Menyiapkan kamera…',
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk,
                             ),
@@ -444,7 +444,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             Text(
                               'Koreksi Manual',
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spPrimary,
                               ),
@@ -478,7 +478,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                     child: Text(
                       _plateNumber,
                       style: const TextStyle(
-                        fontSize: 34,
+                        fontSize: 36,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 3,
                         color: Colors.white,
@@ -522,7 +522,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             Text(
                               'NIM: $_nim',
                               style: const TextStyle(
-                                fontSize: 15,
+                                fontSize: 17,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -530,7 +530,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             const Text(
                               'QR KTM berhasil dibaca',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk2,
                               ),
@@ -561,7 +561,7 @@ extension _CheckInStepPlate on _CheckInPageState {
             icon: const Icon(Icons.check_circle_outline_rounded, size: 20),
             label: const Text(
               'Gunakan Plat Ini',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ),
 
@@ -594,7 +594,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                   : _platePreviewing
                       ? 'Ambil Ulang Foto'
                       : 'Ambil Foto Plat',
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
           ),
 
@@ -610,7 +610,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                 child: Text(
                   'Foto plat diambil langsung dari kamera. Tekan Koreksi Manual bila hasil foto kurang jelas atau plat perlu diubah.',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.spInk2,
                     height: 1.4,
                   ),

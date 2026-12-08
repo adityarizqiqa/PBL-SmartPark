@@ -100,7 +100,7 @@ class GateActionCard extends StatelessWidget {
                           Text(
                             label,
                             style: const TextStyle(
-                              fontSize: 18,
+                              fontSize: 20,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 0.2,
                               color: Colors.white,
@@ -119,7 +119,7 @@ class GateActionCard extends StatelessWidget {
                             child: Text(
                               badge,
                               style: const TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.5,
                                 color: Colors.white,
@@ -134,7 +134,7 @@ class GateActionCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           color: Colors.white70,
                           fontWeight: FontWeight.w400,
                         ),
@@ -185,7 +185,7 @@ class SectionTitle extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.8,
                 color: AppColors.spPrimary,

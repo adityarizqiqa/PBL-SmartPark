@@ -97,11 +97,11 @@ class AppBottomNav extends StatelessWidget {
         selectedItemColor: AppColors.spPrimary,
         unselectedItemColor: AppColors.spInk3,
         selectedLabelStyle: const TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
         unselectedLabelStyle: const TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
         type: BottomNavigationBarType.fixed,

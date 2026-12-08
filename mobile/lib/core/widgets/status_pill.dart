@@ -77,7 +77,7 @@ class StatusPill extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: dense ? 10 : 11,
+              fontSize: dense ? 12 : 13,
               fontWeight: FontWeight.w700,
               color: foreground,
             ),

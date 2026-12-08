@@ -161,7 +161,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
         title: const Text(
           'Ubah Peran Petugas?',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 20,
             fontWeight: FontWeight.w700,
             color: AppColors.spInk,
           ),
@@ -169,7 +169,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
         content: Text(
           '${officer.name} akan menjadi $nextLabel.',
           style: const TextStyle(
-            fontSize: 14,
+            fontSize: 16,
             color: AppColors.spInk2,
             height: 1.4,
           ),
@@ -279,7 +279,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
         Text(
           'Kelola\nPetugas',
           style: TextStyle(
-            fontSize: 24,
+            fontSize: 26,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.5,
             height: 1.2,
@@ -289,7 +289,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
         SizedBox(height: 6),
         Text(
           'Akun petugas gerbang dan pengawas',
-          style: TextStyle(fontSize: 13, color: AppColors.spInk2),
+          style: TextStyle(fontSize: 15, color: AppColors.spInk2),
         ),
       ],
     );
@@ -350,7 +350,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
               color: valueColor,
@@ -360,7 +360,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
           Text(
             label,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
               letterSpacing: 0.5,
               height: 1.45,
@@ -396,7 +396,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
               const Text(
                 'Tambah Petugas',
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spInk,
                 ),
@@ -410,7 +410,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                 child: const Text(
                   'BARU',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: AppColors.spInk2,
@@ -471,7 +471,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                   : const Icon(Icons.add_rounded, size: 20),
               label: const Text(
                 'Tambah Petugas',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
               ),
             ),
           ),
@@ -485,7 +485,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                 child: Text(
                   'NIP harus unik bila diisi. Password minimal 6 karakter.',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     height: 1.4,
                     color: AppColors.spInk3,
                   ),
@@ -502,7 +502,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
     return Text(
       text,
       style: const TextStyle(
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: FontWeight.w700,
         letterSpacing: 0.2,
         color: AppColors.spInk,
@@ -522,14 +522,14 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
       textCapitalization: textCapitalization,
       keyboardType: keyboardType,
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.spInk,
       ),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
-          fontSize: 14,
+          fontSize: 16,
           color: AppColors.spInk4,
           fontWeight: FontWeight.w500,
         ),
@@ -564,7 +564,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
         color: AppColors.spInk2,
       ),
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.spInk,
       ),
@@ -611,14 +611,14 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
       controller: _passController,
       obscureText: _obscurePassword,
       style: const TextStyle(
-        fontSize: 15,
+        fontSize: 17,
         fontWeight: FontWeight.w600,
         color: AppColors.spInk,
       ),
       decoration: InputDecoration(
         hintText: 'Minimal 6 karakter',
         hintStyle: const TextStyle(
-          fontSize: 14,
+          fontSize: 16,
           color: AppColors.spInk4,
           fontWeight: FontWeight.w500,
         ),
@@ -671,7 +671,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
             const Text(
               'Daftar Petugas',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 18,
                 fontWeight: FontWeight.w700,
                 color: AppColors.spInk,
               ),
@@ -681,7 +681,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                 _loading ? 'Memuat…' : '${_officers.length} akun terdaftar',
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk3,
                 ),
@@ -741,7 +741,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                     Text(
                       officer.employeeNo ?? 'Tanpa NIP',
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
                         color: AppColors.spInk3,
@@ -751,7 +751,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                     Text(
                       officer.name,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spInk,
                       ),
@@ -777,7 +777,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                     child: Text(
                       officer.isSupervisor ? 'SPV' : 'PETUGAS',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.5,
                         color: officer.isSupervisor
@@ -901,7 +901,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 0.3,
                 color: ink,
@@ -942,7 +942,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
             child: Text(
               'Petugas tidak pernah dihapus — cukup dinonaktifkan. Password hanya bisa dibuat atau diganti dari layar ini; tidak ada reset mandiri. Petugas tanpa password tidak boleh masuk.',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.45,
                 color: AppColors.spInk2,
               ),
@@ -998,7 +998,7 @@ class _SetPasswordDialogState extends State<_SetPasswordDialog> {
             child: Text(
               'Atur Password',
               style: TextStyle(
-                fontSize: 18,
+                fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.spInk,
               ),
@@ -1015,7 +1015,7 @@ class _SetPasswordDialogState extends State<_SetPasswordDialog> {
             Text(
               '${officer.name} • ${officer.employeeNo ?? 'Tanpa NIP'}',
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spInk3,
               ),
@@ -1026,7 +1026,7 @@ class _SetPasswordDialogState extends State<_SetPasswordDialog> {
               autofocus: true,
               obscureText: true,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: 17,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spInk,
               ),

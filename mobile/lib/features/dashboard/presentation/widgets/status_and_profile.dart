@@ -48,7 +48,7 @@ class StatusBar extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spPrimary700,
                     ),
@@ -66,7 +66,7 @@ class StatusBar extends StatelessWidget {
               Text(
                 'Terhubung',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spInk2,
@@ -132,7 +132,7 @@ class ProfileCard extends StatelessWidget {
                 Text(
                   identity.areaName.isEmpty ? 'Pos Parkir' : identity.areaName,
                   style: const TextStyle(
-                    fontSize: 18,
+                    fontSize: 20,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                     color: AppColors.spPrimary,
@@ -153,7 +153,7 @@ class ProfileCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: AppColors.spInk3,
                         ),
@@ -201,7 +201,7 @@ class _Chip extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: foreground,
             ),

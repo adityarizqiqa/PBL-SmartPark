@@ -35,7 +35,7 @@ class BrandingHeader extends StatelessWidget {
             Text(
               'SmartPark',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 28,
                 fontWeight: FontWeight.w800,
                 letterSpacing: -0.5,
                 color: AppColors.spPrimary,
@@ -45,7 +45,7 @@ class BrandingHeader extends StatelessWidget {
             Text(
               'KAMPUS',
               style: TextStyle(
-                fontSize: 26,
+                fontSize: 28,
                 fontWeight: FontWeight.w800,
                 letterSpacing: 0.5,
                 color: AppColors.spPrimary600,
@@ -60,7 +60,7 @@ class BrandingHeader extends StatelessWidget {
             'Sistem Keamanan & Manajemen Parkir\nKampus Terpadu',
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontSize: 14,
+              fontSize: 16,
               height: 1.4,
               color: AppColors.spInk2,
             ),

@@ -54,7 +54,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: AppColors.spPrimary600,
@@ -66,7 +66,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -100,7 +100,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spPrimary800,
                       ),
@@ -147,7 +147,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                         'Pencarian Sesi Parkir',
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           fontWeight: FontWeight.w800,
                           color: AppColors.spInk,
                         ),
@@ -166,7 +166,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                       child: const Text(
                         'Reset',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spDanger,
                         ),
@@ -183,7 +183,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                     child: Text(
                       _showNimSearch ? 'Sembunyikan NIM' : 'Cari via NIM',
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spPrimary600,
                       ),
@@ -202,9 +202,9 @@ extension _CheckOutLookup on _CheckOutPageState {
                   textCapitalization: TextCapitalization.characters,
                   decoration: InputDecoration(
                     labelText: 'Plat Nomor Scan / Keluar',
-                    labelStyle: const TextStyle(fontSize: 12, color: AppColors.spInk3),
+                    labelStyle: const TextStyle(fontSize: 14, color: AppColors.spInk3),
                     hintText: 'Contoh: N 1234 ABC',
-                    hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                    hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                     filled: true,
                     fillColor: AppColors.spTint1,
                     isDense: true,
@@ -243,7 +243,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                       )
                     : const Text(
                         'Cari',
-                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                       ),
               ),
             ],
@@ -258,9 +258,9 @@ extension _CheckOutLookup on _CheckOutPageState {
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
                       labelText: 'NIM Mahasiswa (Fallback)',
-                      labelStyle: const TextStyle(fontSize: 12, color: AppColors.spInk3),
+                      labelStyle: const TextStyle(fontSize: 14, color: AppColors.spInk3),
                       hintText: 'Contoh: 244107020204',
-                      hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                      hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                       filled: true,
                       fillColor: AppColors.spTint1,
                       isDense: true,
@@ -289,7 +289,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                   ),
                   child: const Text(
                     'Cari NIM',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                   ),
                 ),
               ],
@@ -312,7 +312,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                   Expanded(
                     child: Text(
                       'Mode manual: tidak ada shift aktif. Masukkan plat nomor atau NIM lalu tekan Cari.',
-                      style: TextStyle(fontSize: 12, color: AppColors.spInk2),
+                      style: TextStyle(fontSize: 14, color: AppColors.spInk2),
                     ),
                   ),
                 ],
@@ -343,7 +343,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                 child: Text(
                   'Plat Mirip Ditemukan (${_candidates.length} kandidat):',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spWarnInk,
                   ),
@@ -371,7 +371,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                         Text(
                           c.plateIn,
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 15,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'monospace',
                             color: AppColors.spInk,
@@ -381,7 +381,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                           'ID: #${c.sessionId} • Masuk: ${Formatters.time(c.checkedInAt)} • ${c.areaName}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 10, color: AppColors.spInk3),
+                          style: const TextStyle(fontSize: 12, color: AppColors.spInk3),
                         ),
                       ],
                     ),
@@ -396,7 +396,7 @@ extension _CheckOutLookup on _CheckOutPageState {
                       minimumSize: const Size(60, 32),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
                     ),
-                    child: const Text('Pilih', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+                    child: const Text('Pilih', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),

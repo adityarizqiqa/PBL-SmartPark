@@ -705,7 +705,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: isDanger ? AppColors.spDangerInk : AppColors.spInk2,
                 ),
@@ -716,7 +716,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 14,
+                  fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: isDanger
                       ? AppColors.spDangerInk

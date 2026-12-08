@@ -32,7 +32,7 @@ class _PasswordFieldState extends State<PasswordField> {
             Text(
               'Password',
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.2,
                 color: AppColors.spInk,
@@ -41,7 +41,7 @@ class _PasswordFieldState extends State<PasswordField> {
             Text(
               'Wajib Diisi',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
                 color: AppColors.spPrimary600,
@@ -56,7 +56,7 @@ class _PasswordFieldState extends State<PasswordField> {
           textInputAction: TextInputAction.done,
           onFieldSubmitted: (_) => widget.onSubmitted(),
           style: const TextStyle(
-            fontSize: 15,
+            fontSize: 17,
             fontWeight: FontWeight.w600,
             color: AppColors.spInk,
           ),
@@ -65,7 +65,7 @@ class _PasswordFieldState extends State<PasswordField> {
             fillColor: AppColors.spTint1,
             hintText: 'Masukkan password petugas',
             hintStyle: const TextStyle(
-              fontSize: 14,
+              fontSize: 16,
               color: AppColors.spInk4,
               fontWeight: FontWeight.w500,
             ),

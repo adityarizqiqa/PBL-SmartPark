@@ -137,7 +137,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                           Text(
                             'KONSOL PENGAWAS',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.3,
                               color: AppColors.spPrimary700,
@@ -152,7 +152,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                 Text(
                   _name,
                   style: const TextStyle(
-                    fontSize: 20,
+                    fontSize: 22,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.3,
                     color: AppColors.spPrimary,
@@ -173,7 +173,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: AppColors.spInk3,
                         ),
@@ -246,7 +246,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
           child: Text(
             'KONSOL PENGAWAS',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.8,
               color: AppColors.spPrimary,
@@ -326,7 +326,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                       Text(
                         title,
                         style: const TextStyle(
-                          fontSize: 18,
+                          fontSize: 20,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.2,
                           color: Colors.white,
@@ -338,7 +338,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           color: Colors.white70,
                           fontWeight: FontWeight.w400,
                         ),
@@ -384,7 +384,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
           child: Text(
             'RINGKASAN OPERASIONAL',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w800,
               letterSpacing: 0.8,
               color: AppColors.spPrimary,
@@ -395,32 +395,35 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
           ErrorBanner(message: _error!, onRetry: _load),
           const SizedBox(height: 10),
         ],
-        Row(
-          children: [
-            Expanded(
-              child: _buildStatCard(
-                label: 'Lahan',
-                value: value(total),
-                valueColor: AppColors.spPrimary,
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: _buildStatCard(
+                  label: 'Lahan',
+                  value: value(total),
+                  valueColor: AppColors.spPrimary,
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _buildStatCard(
-                label: 'Aktif',
-                value: value(active),
-                valueColor: AppColors.spSuccessInk,
+              const SizedBox(width: 10),
+              Expanded(
+                child: _buildStatCard(
+                  label: 'Aktif',
+                  value: value(active),
+                  valueColor: AppColors.spSuccessInk,
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _buildStatCard(
-                label: 'Shift Berjalan',
-                value: value(running),
-                valueColor: AppColors.spPrimary600,
+              const SizedBox(width: 10),
+              Expanded(
+                child: _buildStatCard(
+                  label: 'Shift Berjalan',
+                  value: value(running),
+                  valueColor: AppColors.spPrimary600,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
@@ -451,7 +454,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
           Text(
             value,
             style: TextStyle(
-              fontSize: 24,
+              fontSize: 26,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
               color: valueColor,
@@ -460,11 +463,11 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
           const SizedBox(height: 2),
           Text(
             label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w600,
+              height: 1.25,
               color: AppColors.spInk3,
             ),
           ),
@@ -502,7 +505,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
             child: Text(
               'Kelola lahan untuk mengatur titik parkir kampus, lalu buka shift agar petugas dapat mulai mencatat periode jaga di setiap lahan.',
               style: TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 height: 1.45,
                 color: AppColors.spInk2,
               ),

@@ -195,7 +195,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                 const Text(
                   'Riwayat Shift Jaga',
                   style: TextStyle(
-                    fontSize: 15,
+                    fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -208,7 +208,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                           ? '${_filtered.length} dari ${_history.length} shift'
                           : '${_history.length} shift sudah ditutup',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.spInk2,
                   ),
                 ),
@@ -223,7 +223,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
   Widget _buildFilters() {
     final options = _areaOptions;
     const labelStyle = TextStyle(
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.3,
       color: AppColors.spInk3,
@@ -252,7 +252,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                 child: Text(
                   'Filter Riwayat',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -269,7 +269,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                   ),
                   child: const Text(
                     'Reset',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                 ),
             ],
@@ -321,7 +321,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                           child: Text(
                             'Semua Pos',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: AppColors.spInk,
                             ),
@@ -334,7 +334,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                             child: Text(
                               option.value,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk,
                               ),
@@ -384,7 +384,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk,
                               ),
@@ -495,7 +495,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                 child: Text(
                   shift.areaName,
                   style: const TextStyle(
-                    fontSize: 15,
+                    fontSize: 17,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -511,7 +511,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                 child: const Text(
                   'DITUTUP',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: AppColors.spInk2,
@@ -524,7 +524,7 @@ class _ShiftHistoryCard extends StatelessWidget {
           Text(
             Formatters.dayDate(shift.startedAt),
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
               color: AppColors.spInk3,
             ),
@@ -551,7 +551,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                         : '${Formatters.clock(shift.startedAt)} – '
                             '${Formatters.clock(endedAt)} WIB',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.3,
                       color: AppColors.spInk2,
@@ -562,7 +562,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                   Text(
                     Formatters.elapsed(shift.startedAt, endedAt),
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spPrimary700,
                     ),
@@ -586,7 +586,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                       ? 'Tidak ada petugas tercatat.'
                       : 'Petugas: ${officers.join(', ')}',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                     color: AppColors.spInk2,
                   ),
@@ -610,7 +610,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                 child: Text(
                   note,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                     color: isWarning ? AppColors.spWarn : AppColors.spInk2,
                   ),

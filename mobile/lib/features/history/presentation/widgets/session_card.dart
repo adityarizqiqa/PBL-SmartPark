@@ -69,7 +69,7 @@ class SessionCard extends StatelessWidget {
                       child: Text(
                         isManual ? 'Disetujui Manual' : 'Sesi Selesai',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: isManual ? AppColors.spWarn : AppColors.spSlate,
                         ),
@@ -83,7 +83,7 @@ class SessionCard extends StatelessWidget {
                 '#${item.id}',
                 style: const TextStyle(
                   fontFamily: 'RobotoMono',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk3,
                 ),
@@ -117,7 +117,7 @@ class SessionCard extends StatelessWidget {
                     Text(
                       'NIM Mahasiswa:',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w500,
                         color: AppColors.spSlate,
                       ),
@@ -128,7 +128,7 @@ class SessionCard extends StatelessWidget {
                   item.nim,
                   style: const TextStyle(
                     fontFamily: 'RobotoMono',
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spNavy,
                   ),
@@ -160,7 +160,7 @@ class SessionCard extends StatelessWidget {
                   Text(
                     'Lihat Detail Sesi',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spPrimary,
                     ),
@@ -225,7 +225,7 @@ class _VerifiedPlate extends StatelessWidget {
                       const Text(
                         'PLAT TERVERIFIKASI',
                         style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: AppColors.spInk3,
                         ),
@@ -285,7 +285,7 @@ class _ComparePlates extends StatelessWidget {
                   Text(
                     'Plat Check-In:',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spSlate,
                     ),
@@ -310,7 +310,7 @@ class _ComparePlates extends StatelessWidget {
                   Text(
                     'Plat Check-Out:',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spDangerInk,
                     ),
@@ -362,7 +362,7 @@ class _NoteBanner extends StatelessWidget {
             child: Text(
               'Catatan: $note',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: isManual ? AppColors.spWarnInk : AppColors.spSlate,
               ),
@@ -434,7 +434,7 @@ class _TimeCell extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            fontSize: 9,
+            fontSize: 11,
             fontWeight: FontWeight.w700,
             color: color ?? AppColors.spInk2,
           ),
@@ -444,7 +444,7 @@ class _TimeCell extends StatelessWidget {
           value,
           style: TextStyle(
             fontFamily: 'RobotoMono',
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: color ?? AppColors.spNavy,
           ),
@@ -482,7 +482,7 @@ class PlateChip extends StatelessWidget {
         plate,
         style: TextStyle(
           fontFamily: 'RobotoMono',
-          fontSize: dense ? 11 : 13,
+          fontSize: dense ? 13 : 15,
           fontWeight: FontWeight.w700,
           color: Colors.white,
         ),
@@ -523,7 +523,7 @@ class PaginationBar extends StatelessWidget {
           Text(
             rangeLabel,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: AppColors.spInk3,
             ),
@@ -549,7 +549,7 @@ class PaginationBar extends StatelessWidget {
                 child: Text(
                   '$pageNumber / $pageCount',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary700,
                   ),

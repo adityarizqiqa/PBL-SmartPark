@@ -81,7 +81,7 @@ class SpvAppBar extends StatelessWidget {
                     Text(
                       'Pengawas',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spPrimary700,
                       ),

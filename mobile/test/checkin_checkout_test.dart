@@ -273,7 +273,7 @@ void main() {
       expect(find.text('Check-Out Berhasil!'), findsOneWidget);
 
       // Sukses selesai lewat satu callback, tanpa popUntil beranda.
-      await tester.tap(find.text('Selesai & Ke Beranda'));
+      await tester.tap(find.text('Selesai'));
       await tester.pump(const Duration(milliseconds: 300));
       expect(finished?.id, 89);
     });

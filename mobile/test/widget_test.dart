@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mobile/main.dart';
 import 'package:mobile/features/dashboard/presentation/pages/officer_home_page.dart';
+import 'package:mobile/features/session_ops/presentation/pages/check_out_scan_page.dart';
 import 'package:mobile/features/vehicles/presentation/pages/vehicles_page.dart';
 import 'package:mobile/features/history/presentation/pages/history_page_view.dart';
 
@@ -434,28 +435,22 @@ void main() {
     await tester.tap(find.text('Mulai Bertugas'));
     await tester.pumpAndSettle();
 
-    // Tap CHECK-OUT from Beranda → buka daftar kendaraan/sesi aktif.
+    // Tap CHECK-OUT from Beranda → kamera scan langsung terbuka.
     await tester.ensureVisible(find.text('CHECK-OUT'));
     await tester.tap(find.text('CHECK-OUT'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(VehiclesPage), findsOneWidget);
+    expect(find.byType(CheckOutScanPage), findsOneWidget);
+    expect(find.text('SCAN PLAT KELUAR'), findsOneWidget);
 
-    // Buka check-out berbasis scan dari tombol FAB di daftar kendaraan.
-    await tester.ensureVisible(find.text('Scan Check-Out'));
-    await tester.tap(find.text('Scan Check-Out'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-
-    // CheckOut mulai kosong lalu lookup via tombol Cari.
-    expect(find.text('Verifikasi Check-Out'), findsWidgets);
-    expect(find.text('Belum ada sesi'), findsOneWidget);
-
+    // Kamera tidak tersedia di lingkungan tes: pakai fallback cari manual.
     await tester.enterText(find.byType(TextField).first, 'N 1234 ABC');
     await tester.ensureVisible(find.widgetWithText(ElevatedButton, 'Cari'));
     await tester.tap(find.widgetWithText(ElevatedButton, 'Cari'));
-    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pumpAndSettle();
 
+    // Plat persis ditemukan → verifikasi langsung terbuka, tanpa mencari
+    // kendaraan di daftar.
     expect(find.text('SESUAI'), findsOneWidget);
     expect(find.text('PERBANDINGAN PLAT'), findsOneWidget);
 
@@ -471,10 +466,11 @@ void main() {
 
     // Success dialog
     expect(find.text('Check-Out Berhasil!'), findsOneWidget);
-    await tester.tap(find.text('Selesai & Ke Beranda'));
+    await tester.tap(find.text('Selesai'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(VehiclesPage), findsOneWidget);
+    // Kembali ke halaman scan yang siap memindai kendaraan berikutnya.
+    expect(find.byType(CheckOutScanPage), findsOneWidget);
   });
 
   testWidgets('Logout lalu login lagi tetap membuka beranda petugas', (

@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../../core/entities/officer.dart';
 import '../../../../core/theme/app_colors.dart';
 
-/// Daftar petugas sebagai pilihan tunggal (bukan dropdown) agar peran
-/// terlihat langsung.
+/// Pemilih nama petugas sebagai dropdown agar daftar panjang tidak
+/// memanjangkan kartu masuk.
 class OfficerPickerField extends StatelessWidget {
   const OfficerPickerField({
     super.key,
@@ -46,25 +46,61 @@ class OfficerPickerField extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.spBorderMid),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: Column(
-              children: [
-                for (var index = 0; index < officers.length; index++)
-                  _OfficerRow(
-                    officer: officers[index],
-                    isSelected: officers[index].id == selected?.id,
-                    isLast: index == officers.length - 1,
-                    onTap: () => onSelected(officers[index]),
-                  ),
-              ],
+        DropdownButtonFormField<Officer>(
+          isExpanded: true,
+          initialValue: selected,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: AppColors.spTint1,
+            prefixIcon: const Icon(
+              Icons.person_outline_rounded,
+              size: 20,
+              color: AppColors.spInk2,
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide.none,
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide.none,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(
+                color: AppColors.spPrimary600,
+                width: 1.5,
+              ),
             ),
           ),
+          icon: const Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: AppColors.spInk2,
+          ),
+          hint: const Text(
+            'Pilih nama petugas',
+            style: TextStyle(fontSize: 14, color: AppColors.spInk3),
+          ),
+          items: [
+            for (final officer in officers)
+              DropdownMenuItem<Officer>(
+                value: officer,
+                child: _OfficerLabel(officer: officer),
+              ),
+          ],
+          onChanged: (officer) {
+            if (officer != null) onSelected(officer);
+          },
+          validator: (officer) {
+            if (officer == null) {
+              return 'Pilih nama petugas terlebih dahulu';
+            }
+            return null;
+          },
         ),
         const SizedBox(height: 6),
         const Text(
@@ -76,87 +112,46 @@ class OfficerPickerField extends StatelessWidget {
   }
 }
 
-class _OfficerRow extends StatelessWidget {
-  const _OfficerRow({
-    required this.officer,
-    required this.isSelected,
-    required this.isLast,
-    required this.onTap,
-  });
+/// Nama petugas + lencana SPV; dipakai di tombol dan butir dropdown.
+class _OfficerLabel extends StatelessWidget {
+  const _OfficerLabel({required this.officer});
 
   final Officer officer;
-  final bool isSelected;
-  final bool isLast;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        InkWell(
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            color: isSelected ? AppColors.spTint2 : Colors.transparent,
-            child: Row(
-              children: [
-                const Icon(
-                  Icons.person_outline_rounded,
-                  size: 20,
-                  color: AppColors.spInk2,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Row(
-                    children: [
-                      Text(
-                        officer.name,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.spInk,
-                        ),
-                      ),
-                      if (officer.isSupervisor) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.spTint3,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: const Text(
-                            'SPV',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.spPrimary600,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                if (isSelected)
-                  const Icon(
-                    Icons.check_rounded,
-                    size: 18,
-                    color: AppColors.spPrimary,
-                  ),
-              ],
+        Flexible(
+          child: Text(
+            officer.name,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: AppColors.spInk,
             ),
+            overflow: TextOverflow.ellipsis,
           ),
         ),
-        if (!isLast)
-          const Divider(
-            height: 1,
-            thickness: 1,
-            color: AppColors.spBorder,
+        if (officer.isSupervisor) ...[
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppColors.spTint3,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: const Text(
+              'SPV',
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w700,
+                color: AppColors.spPrimary600,
+              ),
+            ),
           ),
+        ],
       ],
     );
   }

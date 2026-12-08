@@ -19,7 +19,10 @@ import '../providers/officers_controller.dart';
 /// Daftar, tambah, ubah peran, atur password, dan aktif/nonaktif akun ditulis
 /// ke backend lewat `/api/officers` memakai token pengawas.
 class OfficersPage extends ConsumerStatefulWidget {
-  const OfficersPage({super.key, this.onLogout});
+  const OfficersPage({super.key, this.onBack, this.onLogout});
+
+  /// Kembali ke beranda konsol; null saat halaman dipakai di luar shell.
+  final VoidCallback? onBack;
 
   /// Disediakan shell agar konfirmasi + sign-out terpusat di satu tempat.
   /// Null saat halaman dipakai di luar shell (mis. pengujian widget).
@@ -127,6 +130,13 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
   }
 
   Future<void> _toggleActive(Officer officer) async {
+    if (officer.isActive && _state.isOnDuty(officer.id)) {
+      AppSnackBar.error(
+        context,
+        'Petugas ini sedang masuk. Minta petugas keluar lebih dulu.',
+      );
+      return;
+    }
     final error = await ref
         .read(officersControllerProvider.notifier)
         .toggleActive(officer);
@@ -224,7 +234,11 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
             constraints: const BoxConstraints(maxWidth: 460),
             child: Column(
               children: [
-                SpvAppBar(pageTitle: 'Kelola Petugas', onLogout: _handleLogout),
+                SpvAppBar(
+                  pageTitle: 'Kelola Petugas',
+                  onBack: widget.onBack,
+                  onLogout: _handleLogout,
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: _load,
@@ -239,9 +253,9 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
                           const SizedBox(height: 16),
                           _buildStatsRow(),
                           const SizedBox(height: 16),
-                          _buildAddForm(),
-                          const SizedBox(height: 16),
                           _buildOfficerList(),
+                          const SizedBox(height: 16),
+                          _buildAddForm(),
                           const SizedBox(height: 16),
                           _buildNote(),
                           const SizedBox(height: 16),
@@ -698,6 +712,7 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
   }
 
   Widget _buildOfficerCard(Officer officer) {
+    final onDuty = _state.isOnDuty(officer.id);
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
@@ -804,22 +819,31 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _saving ? null : () => _toggleActive(officer),
-                  icon: Icon(
-                    officer.isActive
-                        ? Icons.power_settings_new_rounded
-                        : Icons.check_circle_outline_rounded,
-                    size: 16,
-                  ),
-                  label: Text(officer.isActive ? 'Nonaktifkan' : 'Aktifkan'),
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: AppColors.spTint1,
-                    foregroundColor: AppColors.spPrimary,
-                    side: BorderSide.none,
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10),
+                child: Tooltip(
+                  message: onDuty
+                      ? 'Petugas sedang masuk. Minta keluar dulu.'
+                      : (officer.isActive
+                          ? 'Nonaktifkan akun'
+                          : 'Aktifkan akun'),
+                  child: OutlinedButton.icon(
+                    onPressed: (_saving || onDuty)
+                        ? null
+                        : () => _toggleActive(officer),
+                    icon: Icon(
+                      officer.isActive
+                          ? Icons.power_settings_new_rounded
+                          : Icons.check_circle_outline_rounded,
+                      size: 16,
+                    ),
+                    label: Text(officer.isActive ? 'Nonaktifkan' : 'Aktifkan'),
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: AppColors.spTint1,
+                      foregroundColor: AppColors.spPrimary,
+                      side: BorderSide.none,
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                     ),
                   ),
                 ),
@@ -842,6 +866,11 @@ class _OfficersPageState extends ConsumerState<OfficersPage> {
       ink = AppColors.spDangerInk;
       dot = AppColors.spDanger;
       label = 'Nonaktif • tidak boleh masuk';
+    } else if (_state.isOnDuty(officer.id)) {
+      background = AppColors.spSuccessBg;
+      ink = AppColors.spSuccessInk;
+      dot = AppColors.spSuccess;
+      label = 'Aktif • sedang masuk (tidak bisa dinonaktifkan)';
     } else if (!officer.hasPassword) {
       background = AppColors.spWarnBg;
       ink = AppColors.spWarnInk;

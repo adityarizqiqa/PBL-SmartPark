@@ -8,10 +8,14 @@ class SpvAppBar extends StatelessWidget {
   final String pageTitle;
   final VoidCallback onLogout;
 
+  /// Bila diberikan, tombol kembali tampil di ujung kiri bilah.
+  final VoidCallback? onBack;
+
   const SpvAppBar({
     super.key,
     required this.pageTitle,
     required this.onLogout,
+    this.onBack,
   });
 
   @override
@@ -34,6 +38,17 @@ class SpvAppBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
+          if (onBack != null) ...[
+            IconButton(
+              onPressed: onBack,
+              icon: const Icon(Icons.arrow_back_rounded, size: 20),
+              color: AppColors.spInk,
+              tooltip: 'Kembali',
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            ),
+            const SizedBox(width: 4),
+          ],
           Expanded(
             child: SmartParkBrand(
               subtitle: pageTitle,

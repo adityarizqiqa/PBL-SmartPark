@@ -125,7 +125,7 @@ extension _CheckOutDialogs on _CheckOutPageState {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
               child: const Text(
-                'Selesai & Ke Beranda',
+                'Selesai',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),

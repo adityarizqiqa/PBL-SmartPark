@@ -34,6 +34,8 @@ android {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
+            // R8/minify release diaktifkan oleh Flutter; aturan R8 tambahan
+            // berada di proguard-rules.pro (dibaca otomatis oleh Flutter).
             signingConfig = signingConfigs.getByName("debug")
         }
     }

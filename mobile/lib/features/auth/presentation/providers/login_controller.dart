@@ -10,19 +10,10 @@ import '../../../history/presentation/providers/history_controller.dart';
 import '../../../supervisor/areas/presentation/providers/areas_controller.dart';
 import '../../../supervisor/home/presentation/providers/supervisor_home_controller.dart';
 import '../../../supervisor/officers/presentation/providers/officers_controller.dart';
-import '../../../supervisor/shifts/presentation/providers/shifts_controller.dart';
+import '../../../supervisor/shifts/presentation/providers/shift_history_controller.dart';
 import '../../../vehicles/presentation/providers/vehicles_controller.dart';
-import '../../data/datasources/auth_remote_datasource.dart';
-import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/auth_session.dart';
-import '../../domain/repositories/auth_repository.dart';
 import '../../domain/usecases/sign_in.dart';
-
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepositoryImpl(
-    AuthRemoteDataSource(ref.watch(apiClientProvider)),
-  );
-});
 
 /// `true` bila ada token sesi aktif.
 final hasSessionProvider = Provider<bool>((ref) {
@@ -45,7 +36,7 @@ void resetSessionScopedState(Ref ref) {
   ref.invalidate(historyControllerProvider);
   ref.invalidate(supervisorHomeControllerProvider);
   ref.invalidate(areasControllerProvider);
-  ref.invalidate(shiftsControllerProvider);
+  ref.invalidate(shiftHistoryControllerProvider);
   ref.invalidate(officersControllerProvider);
 }
 

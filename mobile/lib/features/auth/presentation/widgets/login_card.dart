@@ -84,12 +84,16 @@ class LoginCard extends StatelessWidget {
               onSubmitted: onSubmit,
             ),
             const SizedBox(height: 16),
-            AreaPickerField(
-              areas: state.areas,
-              selected: state.selectedArea,
-              isSupervisor: state.selectedOfficer?.isSupervisor ?? false,
-              onSelected: onSelectArea,
-            ),
+            // Pengawas tidak memilih lahan saat masuk; kolomnya tidak
+            // ditampilkan sama sekali agar formulir tetap ringkas.
+            if (state.selectedOfficer?.isSupervisor != true) ...[
+              AreaPickerField(
+                areas: state.areas,
+                selected: state.selectedArea,
+                onSelected: onSelectArea,
+              ),
+              const SizedBox(height: 16),
+            ],
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,

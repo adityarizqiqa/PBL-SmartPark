@@ -8,10 +8,10 @@ import '../../features/dashboard/presentation/pages/officer_home_page.dart';
 import '../../features/history/presentation/pages/history_page_view.dart';
 import '../../features/session_ops/presentation/pages/check_in_page.dart';
 import '../../features/session_ops/presentation/pages/check_out_page.dart';
+import '../../features/session_ops/presentation/pages/check_out_scan_page.dart';
 import '../../features/supervisor/areas/presentation/pages/areas_page.dart';
 import '../../features/supervisor/home/presentation/pages/supervisor_home_page.dart';
 import '../../features/supervisor/officers/presentation/pages/officers_page.dart';
-import '../../features/supervisor/shifts/presentation/pages/shifts_page.dart';
 import '../../features/vehicles/domain/entities/active_vehicle.dart';
 import '../../features/vehicles/presentation/pages/vehicles_page.dart';
 import '../session/officer_identity.dart';
@@ -76,12 +76,10 @@ class _SupervisorShellState extends ConsumerState<SupervisorShell> {
     );
   }
 
+  void _backToHome() => setState(() => _index = 0);
+
   void _onTap(int index) {
-    assert(index >= 0 && index <= 4, 'Indeks tab pengawas di luar 0..4: $index');
-    if (index == 4) {
-      _logout();
-      return;
-    }
+    assert(index >= 0 && index <= 2, 'Indeks tab pengawas di luar 0..2: $index');
     setState(() => _index = index);
   }
 
@@ -90,13 +88,11 @@ class _SupervisorShellState extends ConsumerState<SupervisorShell> {
     final page = switch (_index) {
       0 => SupervisorHomePage(
           onOpenAreas: () => setState(() => _index = 1),
-          onOpenShifts: () => setState(() => _index = 2),
-          onOpenOfficers: () => setState(() => _index = 3),
+          onOpenOfficers: () => setState(() => _index = 2),
           onLogout: _logout,
         ),
-      1 => AreasPage(onLogout: _logout),
-      2 => ShiftsPage(onLogout: _logout),
-      3 => OfficersPage(onLogout: _logout),
+      1 => AreasPage(onBack: _backToHome, onLogout: _logout),
+      2 => OfficersPage(onBack: _backToHome, onLogout: _logout),
       _ => throw StateError('Indeks tab pengawas tidak valid: $_index'),
     };
 
@@ -113,8 +109,6 @@ class _SupervisorShellState extends ConsumerState<SupervisorShell> {
             currentIndex: _index,
             destinations: AppBottomNav.supervisorDestinations,
             onTap: _onTap,
-            logoutIndex: 4,
-            logoutTooltip: 'Keluar dari konsol pengawas',
           ),
         ],
       ),
@@ -166,6 +160,8 @@ class _OfficerShellState extends ConsumerState<OfficerShell> {
     Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
   }
 
+  void _backToHome() => setState(() => _index = 0);
+
   CheckOutPage _checkOutPage({ActiveVehicle? vehicle}) {
     final identity = _identity;
     return CheckOutPage(
@@ -185,6 +181,19 @@ class _OfficerShellState extends ConsumerState<OfficerShell> {
   void _openCheckOutFor(ActiveVehicle vehicle) =>
       _push(_checkOutPage(vehicle: vehicle));
 
+  /// Check-out dimulai dari kamera: petugas tidak perlu mencari daftar dulu.
+  void _openCheckOutScan() {
+    final identity = _identity;
+    _push(
+      CheckOutScanPage(
+        officerName: identity?.name ?? '',
+        officerRole: identity?.roleLabel ?? 'Petugas Gerbang',
+        isSupervisor: identity?.isSupervisor ?? false,
+        parkingLot: identity?.fullLabel ?? '',
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final identity = ref.watch(officerIdentityProvider);
@@ -194,11 +203,13 @@ class _OfficerShellState extends ConsumerState<OfficerShell> {
       1 => VehiclesPage(
           fallbackArea: identity?.fullLabel ?? '',
           onCheckOut: _openCheckOutFor,
-          onScanCheckOut: () => _push(_checkOutPage()),
+          onScanCheckOut: _openCheckOutScan,
+          onBack: _backToHome,
           onLogout: _logout,
         ),
       2 => HistoryPageView(
           areaLabel: identity?.fullLabel ?? '',
+          onBack: _backToHome,
           onLogout: _logout,
         ),
       _ => throw StateError('Indeks tab petugas tidak valid: $_index'),
@@ -239,7 +250,7 @@ class _OfficerShellState extends ConsumerState<OfficerShell> {
           parkingLot: identity?.fullLabel ?? '',
         ),
       ),
-      onOpenCheckOut: () => _push(_checkOutPage()),
+      onOpenCheckOut: _openCheckOutScan,
       onOpenVehicles: () => setState(() => _index = 1),
       onOpenHistory: () => setState(() => _index = 2),
       onLogout: _logout,

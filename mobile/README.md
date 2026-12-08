@@ -13,6 +13,25 @@ flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000   # emulator Android
 Tanpa `API_BASE_URL`, aplikasi memakai alamat backend bawaan di
 `lib/core/network/api_client.dart`.
 
+## Build APK untuk perangkat lain
+
+Prasyarat: Flutter 3.41.x (Dart 3.11.3), JDK 17/21, Android SDK 36, dan NDK
+28.2.13676358. Jalankan `flutter doctor` lebih dulu.
+
+```bash
+flutter build apk --release
+# hasil: build/app/outputs/flutter-apk/app-release.apk
+```
+
+APK release memuat `arm64-v8a`, `armeabi-v7a`, dan `x86_64`, dengan minimum
+Android 7.0 (API 24). Untuk memangkas ukuran APK, gunakan
+`flutter build apk --release --split-per-abi` lalu pilih APK sesuai arsitektur
+perangkat.
+
+Release masih ditandatangani debug key dari mesin pembuat. Jika perangkat
+sudah punya aplikasi `com.example.mobile` dari build mesin lain, uninstall
+dulu agar tidak kena `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+
 ## Struktur
 
 Arsitektur fitur (bounded context). Arah dependensi hanya satu:

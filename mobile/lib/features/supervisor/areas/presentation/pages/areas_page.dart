@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/entities/area.dart';
+import '../../../../../core/entities/shift.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_theme.dart';
+import '../../../../../core/utils/formatters.dart';
 import '../../../../../core/utils/validators.dart';
 import '../../../../../core/widgets/app_snack_bar.dart';
 import '../../../../../core/widgets/empty_state.dart';
@@ -11,15 +13,19 @@ import '../../../../../core/widgets/error_banner.dart';
 import '../../../../../core/widgets/spv_app_bar.dart';
 import '../../../../../core/widgets/app_confirm_dialog.dart';
 import '../../../../auth/presentation/providers/auth_actions.dart';
+import '../../../shifts/presentation/pages/shift_history_page.dart';
 import '../providers/areas_controller.dart';
 
-/// Kelola Lahan Parkir — Konsol Pengawas (SPV)
-/// Mapped from tmp/uiux/14-kelola-lahan.html
+/// Lahan & Shift — Konsol Pengawas (SPV)
 ///
-/// Daftar, tambah, ubah nama, dan aktif/nonaktif lahan ditulis ke backend
-/// lewat `/api/areas` memakai token pengawas.
+/// Satu halaman untuk mengelola lahan sekaligus shift jaga: tiap lahan
+/// menampilkan shift yang sedang berjalan beserta petugasnya. Riwayat shift
+/// yang sudah ditutup dibuka sebagai halaman terpisah.
 class AreasPage extends ConsumerStatefulWidget {
-  const AreasPage({super.key, this.onLogout});
+  const AreasPage({super.key, this.onBack, this.onLogout});
+
+  /// Kembali ke beranda konsol; null saat halaman dipakai di luar shell.
+  final VoidCallback? onBack;
 
   /// Disediakan shell agar konfirmasi + sign-out terpusat di satu tempat.
   /// Null saat halaman dipakai di luar shell (mis. pengujian widget).
@@ -35,10 +41,18 @@ class _AreasPageState extends ConsumerState<AreasPage> {
 
   AreasState get _state => ref.watch(areasControllerProvider);
   List<Area> get _areas => _state.areas;
-  Map<int, int> get _openShiftCounts => _state.openShiftCounts;
   bool get _loading => _state.isLoading;
   bool get _saving => _state.isSaving;
   String? get _error => _state.failure?.message;
+
+  Shift? _openShiftOf(Area area) => _state.openShiftOf(area.id);
+
+  String _areaLabelOf(Shift shift) {
+    for (final area in _areas) {
+      if (area.id == shift.parkingAreaId) return '${area.code} • ${area.name}';
+    }
+    return shift.areaName;
+  }
 
   @override
   void dispose() {
@@ -77,11 +91,10 @@ class _AreasPageState extends ConsumerState<AreasPage> {
   }
 
   Future<void> _toggleActive(Area area) async {
-    final openShifts = _openShiftCounts[area.id] ?? 0;
-    if (area.isActive && openShifts > 0) {
+    if (area.isActive && _state.hasOpenShift(area.id)) {
       AppSnackBar.error(
         context,
-        'Tutup $openShifts shift terbuka di lahan ini terlebih dahulu.',
+        'Tutup shift terbuka di lahan ini terlebih dahulu.',
       );
       return;
     }
@@ -98,6 +111,46 @@ class _AreasPageState extends ConsumerState<AreasPage> {
       area.isActive
           ? '${area.name} disembunyikan dari daftar pilih saat mulai bertugas.'
           : '${area.name} kembali muncul saat mulai bertugas.',
+    );
+  }
+
+  Future<void> _handleOpenShift(Area area) async {
+    final error =
+        await ref.read(areasControllerProvider.notifier).openShift(area);
+    if (!mounted) return;
+    if (error != null) {
+      AppSnackBar.error(context, error);
+      return;
+    }
+    AppSnackBar.success(context, '${area.name} mulai dijaga.');
+  }
+
+  Future<void> _handleCloseShift(Shift shift) async {
+    final note = await showDialog<String>(
+      context: context,
+      builder: (_) => _CloseShiftDialog(
+        shift: shift,
+        areaLabel: _areaLabelOf(shift),
+      ),
+    );
+    if (!mounted || note == null) return;
+
+    final error = await ref
+        .read(areasControllerProvider.notifier)
+        .closeShift(shift, note);
+    if (!mounted) return;
+    if (error != null) {
+      AppSnackBar.error(context, error);
+      return;
+    }
+    AppSnackBar.success(context, '${shift.areaName} selesai dijaga.');
+  }
+
+  void _openShiftHistory() {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ShiftHistoryPage(onLogout: widget.onLogout),
+      ),
     );
   }
 
@@ -204,7 +257,11 @@ class _AreasPageState extends ConsumerState<AreasPage> {
             constraints: const BoxConstraints(maxWidth: 460),
             child: Column(
               children: [
-                SpvAppBar(pageTitle: 'Kelola Lahan', onLogout: _handleLogout),
+                SpvAppBar(
+                  pageTitle: 'Kelola Lahan',
+                  onBack: widget.onBack,
+                  onLogout: _handleLogout,
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: _load,
@@ -219,9 +276,9 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                           const SizedBox(height: 16),
                           _buildStatsRow(),
                           const SizedBox(height: 16),
-                          _buildAddForm(),
-                          const SizedBox(height: 16),
                           _buildLotList(),
+                          const SizedBox(height: 16),
+                          _buildAddForm(),
                           const SizedBox(height: 16),
                           _buildNote(),
                           const SizedBox(height: 16),
@@ -243,7 +300,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: const [
         Text(
-          'Kelola Lahan\nParkir',
+          'Lahan & Shift',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.w800,
@@ -254,7 +311,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
         ),
         SizedBox(height: 6),
         Text(
-          'Tambah, ubah, dan nonaktifkan lahan parkir kampus',
+          'Kelola lahan parkir sekaligus shift jaga yang sedang berjalan',
           style: TextStyle(fontSize: 13, color: AppColors.spInk2),
         ),
       ],
@@ -505,22 +562,44 @@ class _AreasPageState extends ConsumerState<AreasPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Daftar Lahan',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: AppColors.spInk,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Daftar Lahan',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.spInk,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    _loading ? 'Memuat…' : '${_areas.length} lahan terdaftar',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.spInk3,
+                    ),
+                  ),
+                ],
               ),
             ),
-            Text(
-              _loading ? 'Memuat…' : '${_areas.length} lahan terdaftar',
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: AppColors.spInk3,
+            const SizedBox(width: 8),
+            TextButton.icon(
+              onPressed: _openShiftHistory,
+              icon: const Icon(Icons.history_rounded, size: 16),
+              label: const Text(
+                'Riwayat Shift',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.spPrimary700,
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                minimumSize: const Size(0, 36),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
             ),
           ],
@@ -548,8 +627,7 @@ class _AreasPageState extends ConsumerState<AreasPage> {
   }
 
   Widget _buildLotCard(Area area) {
-    final openShifts = _openShiftCounts[area.id] ?? 0;
-    final hasOpenShift = openShifts > 0;
+    final openShift = _openShiftOf(area);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -619,42 +697,52 @@ class _AreasPageState extends ConsumerState<AreasPage> {
             ],
           ),
           const SizedBox(height: 12),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            decoration: BoxDecoration(
-              color: hasOpenShift ? AppColors.spSuccessBg : AppColors.spTint1,
-              borderRadius: BorderRadius.circular(AppRadius.sm),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    color: hasOpenShift
-                        ? AppColors.spSuccess
-                        : AppColors.spInk4,
-                    shape: BoxShape.circle,
-                  ),
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  hasOpenShift
-                      ? 'Shift terbuka: $openShifts'
-                      : 'Tidak ada shift terbuka',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.3,
-                    color: hasOpenShift
-                        ? AppColors.spSuccessInk
-                        : AppColors.spInk2,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          _buildShiftInfo(area, openShift),
           const SizedBox(height: 12),
+          if (openShift != null) ...[
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed:
+                    _saving ? null : () => _handleCloseShift(openShift),
+                icon: const Icon(Icons.power_settings_new_rounded, size: 16),
+                label: const Text(
+                  'Tutup Shift',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.spDanger,
+                  side: const BorderSide(color: AppColors.spDanger),
+                  minimumSize: const Size.fromHeight(44),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ] else if (area.isActive) ...[
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: _saving ? null : () => _handleOpenShift(area),
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: const Text(
+                  'Buka Shift',
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                ),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.spPrimary,
+                  foregroundColor: Colors.white,
+                  minimumSize: const Size.fromHeight(44),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           Row(
             children: [
               Expanded(
@@ -692,6 +780,112 @@ class _AreasPageState extends ConsumerState<AreasPage> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10),
                     ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildShiftInfo(Area area, Shift? shift) {
+    if (shift == null) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.spTint1,
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 6,
+              height: 6,
+              decoration: const BoxDecoration(
+                color: AppColors.spInk4,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                area.isActive
+                    ? 'Tidak ada shift aktif'
+                    : 'Lahan nonaktif — tidak ada shift aktif',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0.3,
+                  color: AppColors.spInk2,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final activeOfficers = shift.assignments
+        .where((assignment) => assignment.leftAt == null)
+        .map((assignment) => assignment.officerName)
+        .toList();
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.spSuccessBg,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 6,
+                height: 6,
+                decoration: const BoxDecoration(
+                  color: AppColors.spSuccess,
+                  shape: BoxShape.circle,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Shift aktif sejak ${Formatters.clock(shift.startedAt)} WIB',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.3,
+                    color: AppColors.spSuccessInk,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.groups_outlined,
+                size: 14,
+                color: AppColors.spSuccessInk,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  activeOfficers.isEmpty
+                      ? 'Belum ada petugas bergabung'
+                      : 'Petugas: ${activeOfficers.join(', ')}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    color: AppColors.spSuccessInk,
                   ),
                 ),
               ),
@@ -742,4 +936,131 @@ class _AreasPageState extends ConsumerState<AreasPage> {
     );
   }
 
+}
+
+/// Dialog "Tutup Shift" — meminta catatan penutupan wajib.
+class _CloseShiftDialog extends StatefulWidget {
+  const _CloseShiftDialog({required this.shift, required this.areaLabel});
+
+  final Shift shift;
+  final String areaLabel;
+
+  @override
+  State<_CloseShiftDialog> createState() => _CloseShiftDialogState();
+}
+
+class _CloseShiftDialogState extends State<_CloseShiftDialog> {
+  final _formKey = GlobalKey<FormState>();
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppColors.spSurface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      title: Row(
+        children: const [
+          Icon(
+            Icons.power_settings_new_rounded,
+            color: AppColors.spDanger,
+            size: 22,
+          ),
+          SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              'Tutup Shift',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: AppColors.spInk,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              widget.areaLabel,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.spInk3,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _controller,
+              autofocus: true,
+              style: const TextStyle(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: AppColors.spInk,
+              ),
+              decoration: InputDecoration(
+                labelText: 'Catatan Penutupan',
+                hintText: 'cth: pos tutup lebih awal',
+                filled: true,
+                fillColor: AppColors.spTint1,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: BorderSide.none,
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  borderSide: const BorderSide(
+                    color: AppColors.spPrimary600,
+                    width: 1.5,
+                  ),
+                ),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Catatan wajib diisi';
+                }
+                return null;
+              },
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text(
+            'Batal',
+            style: TextStyle(
+              color: AppColors.spInk3,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (_formKey.currentState!.validate()) {
+              Navigator.of(context).pop(_controller.text.trim());
+            }
+          },
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.spDanger,
+          ),
+          child: const Text('Tutup Shift'),
+        ),
+      ],
+    );
+  }
 }

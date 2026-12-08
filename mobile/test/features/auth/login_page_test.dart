@@ -53,7 +53,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    // Dropdown tertutup hanya menampilkan petugas terpilih (entri pertama).
     expect(find.text('Budi Santoso'), findsOneWidget);
+    expect(find.text('Dewi Kartika'), findsNothing);
+
+    // Buka dropdown: petugas aktif tampil semua, yang nonaktif tersaring.
+    await tester.tap(find.text('Budi Santoso'));
+    await tester.pumpAndSettle();
+    expect(find.text('Budi Santoso'), findsNWidgets(2));
     expect(find.text('Dewi Kartika'), findsOneWidget);
     expect(find.text('SPV'), findsOneWidget);
     expect(find.text('Nonaktif'), findsNothing);

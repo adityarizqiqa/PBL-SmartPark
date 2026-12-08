@@ -23,28 +23,17 @@ class NavDestination {
 ///
 /// Tidak tahu rute apa pun: pemanggil menentukan [currentIndex] dan bereaksi
 /// pada [onTap], sehingga tidak ada salinan navigasi di tiap layar.
-/// [logoutIndex] menandai item aksi keluar: item itu dirender dengan
-/// [ExcludeSemantics] agar screen reader tidak membacanya sebagai tab,
-/// dan tooltip-nya diganti [logoutTooltip].
 class AppBottomNav extends StatelessWidget {
   const AppBottomNav({
     super.key,
     required this.currentIndex,
     required this.destinations,
     required this.onTap,
-    this.logoutIndex,
-    this.logoutTooltip = 'Keluar',
   });
 
   final int currentIndex;
   final List<NavDestination> destinations;
   final ValueChanged<int> onTap;
-
-  /// Indeks item yang bertindak sebagai aksi (bukan tab), mis. Keluar.
-  final int? logoutIndex;
-
-  /// Tooltip/semantik khusus untuk item [logoutIndex].
-  final String logoutTooltip;
 
   static const List<NavDestination> officerDestinations = [
     NavDestination(
@@ -76,19 +65,9 @@ class AppBottomNav extends StatelessWidget {
       activeIcon: Icons.map_rounded,
     ),
     NavDestination(
-      label: 'Shift',
-      icon: Icons.schedule_outlined,
-      activeIcon: Icons.schedule_rounded,
-    ),
-    NavDestination(
       label: 'Petugas',
       icon: Icons.groups_outlined,
       activeIcon: Icons.groups_rounded,
-    ),
-    NavDestination(
-      label: 'Keluar',
-      icon: Icons.logout_rounded,
-      activeIcon: Icons.logout_rounded,
     ),
   ];
 
@@ -128,26 +107,15 @@ class AppBottomNav extends StatelessWidget {
         type: BottomNavigationBarType.fixed,
         elevation: 0,
         items: [
-          for (var i = 0; i < destinations.length; i++)
-            _item(destinations[i], i == logoutIndex),
+          for (final destination in destinations)
+            BottomNavigationBarItem(
+              icon: Icon(destination.icon),
+              activeIcon: Icon(destination.activeIcon),
+              label: destination.label,
+              tooltip: destination.tooltip ?? destination.label,
+            ),
         ],
       ),
-    );
-  }
-
-  BottomNavigationBarItem _item(NavDestination destination, bool isLogout) {
-    final item = BottomNavigationBarItem(
-      icon: Icon(destination.icon),
-      activeIcon: Icon(destination.activeIcon),
-      label: destination.label,
-      tooltip: isLogout ? logoutTooltip : (destination.tooltip ?? destination.label),
-    );
-    if (!isLogout) return item;
-    return BottomNavigationBarItem(
-      icon: ExcludeSemantics(child: Icon(destination.icon)),
-      activeIcon: ExcludeSemantics(child: Icon(destination.activeIcon)),
-      label: destination.label,
-      tooltip: logoutTooltip,
     );
   }
 }

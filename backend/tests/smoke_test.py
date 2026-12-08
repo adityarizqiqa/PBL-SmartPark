@@ -490,6 +490,30 @@ def run_spv(client: TestClient, ids: dict) -> None:
     r = client.get("/api/auth/me", headers=session_auth(spv_token))
     check("identitas sesi bisa dibaca", r.status_code == 200 and r.json()["name"] == "Dewi")
 
+    section("Nonaktifkan petugas yang sedang masuk")
+    r = client.patch(
+        f"/api/officers/{ids['budi']}",
+        json={"is_active": False},
+        headers=session_auth(spv_token),
+    )
+    check(
+        "petugas dengan sesi masuk tidak bisa dinonaktifkan",
+        r.status_code == 409,
+        r.text,
+    )
+    r = client.patch(
+        f"/api/officers/{ids['agus']}",
+        json={"is_active": False},
+        headers=session_auth(spv_token),
+    )
+    check(
+        "petugas yang sedang bertugas tidak bisa dinonaktifkan",
+        r.status_code == 409,
+        r.text,
+    )
+    r = client.get(f"/api/officers/{ids['agus']}")
+    check("status petugas tetap aktif", r.json()["is_active"] is True)
+
     section("Wewenang pengelolaan")
     r = client.post(
         "/api/areas",

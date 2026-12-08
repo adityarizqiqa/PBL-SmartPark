@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app.api.deps import CurrentSpv, DbSession
 from app.errors import ConflictError, OfficerNotFound
 from app.integrity import matches
-from app.models import Officer
+from app.models import Officer, OfficerSession, ShiftOfficer
 from app.schemas.officer import OfficerCreate, OfficerOut, OfficerUpdate
 from app.security import hash_password
 
@@ -82,6 +82,28 @@ def update_officer(
     if payload.role is not None:
         officer.role = payload.role
     if payload.is_active is not None:
+        # Petugas yang sedang masuk tidak boleh dinonaktifkan: ia kehilangan
+        # akses di tengah shift/sesi dan supervisor tidak bisa lagi membedakan
+        # akun yang diblokir dari sesi yang macet. Penonaktifan menunggu
+        # petugas keluar lebih dulu.
+        if payload.is_active is False and officer.is_active:
+            active_session = db.scalar(
+                select(OfficerSession.id).where(
+                    OfficerSession.officer_id == officer.id,
+                    OfficerSession.revoked_at.is_(None),
+                )
+            )
+            active_assignment = db.scalar(
+                select(ShiftOfficer.id).where(
+                    ShiftOfficer.officer_id == officer.id,
+                    ShiftOfficer.left_at.is_(None),
+                )
+            )
+            if active_session is not None or active_assignment is not None:
+                raise ConflictError(
+                    "Petugas ini sedang masuk. Minta petugas keluar lebih "
+                    "dulu sebelum menonaktifkan akun."
+                )
         officer.is_active = payload.is_active
     if payload.password is not None:
         officer.password_hash = hash_password(payload.password)

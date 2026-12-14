@@ -7,12 +7,12 @@ sistem bisa dipakai.
 from __future__ import annotations
 
 from fastapi import APIRouter, status
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app.api.deps import CurrentSpv, DbSession
 from app.errors import AreaNotFound, ConflictError
 from app.integrity import matches
-from app.models import ParkingArea
+from app.models import ParkingArea, ParkingSession, Shift
 from app.schemas.area import AreaCreate, AreaOut, AreaUpdate
 
 router = APIRouter(prefix="/areas", tags=["lahan"])
@@ -65,3 +65,37 @@ def update_area(
     db.commit()
     db.refresh(area)
     return area
+
+
+@router.delete(
+    "/{area_id}", status_code=status.HTTP_204_NO_CONTENT, response_model=None
+)
+def delete_area(area_id: int, db: DbSession, _spv: CurrentSpv) -> None:
+    """Menghapus lahan yang belum punya jejak operasional.
+
+    Lahan yang sudah pernah dipakai shift atau sesi parkir tidak dihapus:
+    riwayatnya menjadi yatim dan laporan kehilangan konteks. Untuk lahan
+    seperti itu, nonaktifkan saja lewat ``is_active``.
+    """
+    area = db.get(ParkingArea, area_id)
+    if area is None:
+        raise AreaNotFound("Lahan parkir tidak ditemukan.")
+
+    used_by_sessions = db.scalar(
+        select(func.count())
+        .select_from(ParkingSession)
+        .where(ParkingSession.parking_area_id == area_id)
+    )
+    used_by_shifts = db.scalar(
+        select(func.count())
+        .select_from(Shift)
+        .where(Shift.parking_area_id == area_id)
+    )
+    if used_by_sessions or used_by_shifts:
+        raise ConflictError(
+            "Lahan ini sudah dipakai shift atau sesi parkir. "
+            "Nonaktifkan saja agar riwayatnya tetap utuh."
+        )
+
+    db.delete(area)
+    db.commit()

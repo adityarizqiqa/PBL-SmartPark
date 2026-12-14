@@ -280,6 +280,20 @@ class SessionService:
             ).all()
         )
 
+    def occupancy(self) -> list[tuple[int, int]]:
+        """Jumlah kendaraan aktif per lahan, urut id lahan.
+
+        Lahan tanpa kendaraan aktif tidak muncul di sini; pemanggil
+        melengkapinya dengan nol.
+        """
+        rows = self.db.execute(
+            select(ParkingSession.parking_area_id, func.count())
+            .where(ParkingSession.status == SessionStatus.ACTIVE.value)
+            .group_by(ParkingSession.parking_area_id)
+            .order_by(ParkingSession.parking_area_id)
+        ).all()
+        return [(int(area_id), int(count)) for area_id, count in rows]
+
     def history(
         self, query: str | None, limit: int, offset: int
     ) -> tuple[list[ParkingSession], int]:

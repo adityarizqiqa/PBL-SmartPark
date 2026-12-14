@@ -11,12 +11,13 @@ from typing import Annotated
 
 from fastapi import APIRouter, File, Form, Query, UploadFile, status
 
-from app.api.deps import CurrentAssignment, DbSession, SessionSvc
+from app.api.deps import CurrentAssignment, CurrentSession, DbSession, SessionSvc
 from app.api.serializers import active_session, candidate, event
 from app.errors import SessionNotFound, ValidationError
 from app.schemas.common import PageMeta
 from app.schemas.session import (
     ActiveSessionOut,
+    AreaOccupancyOut,
     CheckInForm,
     CheckOutForm,
     DashboardOut,
@@ -93,6 +94,21 @@ def list_active(
     return [
         active_session(row, sessions.duration_minutes(row))
         for row in sessions.list_active()
+    ]
+
+
+@router.get("/occupancy", response_model=list[AreaOccupancyOut])
+def occupancy(
+    sessions: SessionSvc, _session: CurrentSession
+) -> list[AreaOccupancyOut]:
+    """Jumlah kendaraan yang masih parkir per lahan.
+
+    Hanya lahan yang punya kendaraan aktif yang muncul; lahan lain dianggap
+    nol oleh pemanggil. Dipakai konsol pengawas untuk menghitung okupansi.
+    """
+    return [
+        AreaOccupancyOut(area_id=area_id, active_count=count)
+        for area_id, count in sessions.occupancy()
     ]
 
 

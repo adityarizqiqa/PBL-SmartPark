@@ -28,6 +28,13 @@ class ActiveSessionOut(BaseModel):
     checked_in_by: str
 
 
+class AreaOccupancyOut(BaseModel):
+    """Jumlah kendaraan yang masih parkir di satu lahan."""
+
+    area_id: int
+    active_count: int
+
+
 class SessionDetailOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

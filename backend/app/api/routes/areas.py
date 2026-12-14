@@ -30,7 +30,11 @@ def list_areas(db: DbSession, include_inactive: bool = False) -> list[ParkingAre
 def create_area(
     payload: AreaCreate, db: DbSession, _spv: CurrentSpv
 ) -> ParkingArea:
-    area = ParkingArea(code=payload.code.strip().upper(), name=payload.name.strip())
+    area = ParkingArea(
+        code=payload.code.strip().upper(),
+        name=payload.name.strip(),
+        capacity=payload.capacity,
+    )
     db.add(area)
     try:
         db.commit()
@@ -53,6 +57,8 @@ def update_area(
 
     if payload.name is not None:
         area.name = payload.name.strip()
+    if payload.capacity is not None:
+        area.capacity = payload.capacity
     if payload.is_active is not None:
         area.is_active = payload.is_active
 

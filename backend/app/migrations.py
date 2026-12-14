@@ -30,6 +30,10 @@ _ADDED_COLUMNS = {
     "officers": {
         "role": f"VARCHAR(16) NOT NULL DEFAULT '{ROLE_OFFICER}'",
     },
+    #: Slot parkir per lahan; `0` = belum diatur pengawas.
+    "parking_areas": {
+        "capacity": "INTEGER NOT NULL DEFAULT 0",
+    },
 }
 
 #: Constraint yang ditambahkan setelah rilis pertama, per tabel.

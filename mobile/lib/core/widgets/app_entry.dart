@@ -14,6 +14,7 @@ import '../../features/supervisor/home/presentation/pages/supervisor_home_page.d
 import '../../features/supervisor/officers/presentation/pages/officers_page.dart';
 import '../../features/vehicles/domain/entities/active_vehicle.dart';
 import '../../features/vehicles/presentation/pages/vehicles_page.dart';
+import '../di/providers.dart';
 import '../session/officer_identity.dart';
 import '../utils/formatters.dart';
 import 'app_bottom_nav.dart';
@@ -24,11 +25,39 @@ import 'app_snack_bar.dart';
 ///
 /// Semua alur keluar (petugas maupun pengawas) kembali ke sini agar login
 /// berikutnya selalu membawa callback navigasi ke beranda.
-class EntryPoint extends ConsumerWidget {
+class EntryPoint extends ConsumerStatefulWidget {
   const EntryPoint({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<EntryPoint> createState() => _EntryPointState();
+}
+
+class _EntryPointState extends ConsumerState<EntryPoint> {
+  @override
+  void initState() {
+    super.initState();
+    // Sesi tersimpan (aplikasi sempat dimatikan) dilanjutkan otomatis agar
+    // penugasan jaga di server tidak tersangkut.
+    WidgetsBinding.instance.addPostFrameCallback((_) => _resumeSession());
+  }
+
+  void _resumeSession() {
+    if (!mounted) return;
+    final store = ref.read(sessionStoreProvider);
+    final navigator = Navigator.of(context);
+    if (store.hasShift) {
+      navigator.pushReplacement(
+        MaterialPageRoute(builder: (_) => const OfficerShell()),
+      );
+    } else if (store.hasOfficerSession && store.isSupervisor) {
+      navigator.pushReplacement(
+        MaterialPageRoute(builder: (_) => const SupervisorShell()),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return LoginPage(onSignedIn: (result) => _openHome(context, result));
   }
 

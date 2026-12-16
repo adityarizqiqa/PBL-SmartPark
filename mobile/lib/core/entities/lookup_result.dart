@@ -1,4 +1,5 @@
 import 'parking_session.dart';
+import '../utils/formatters.dart';
 
 /// Kandidat yang ditampilkan saat pencarian tidak eksak.
 class LookupCandidate {
@@ -18,7 +19,7 @@ class LookupCandidate {
     return LookupCandidate(
       sessionId: json['session_id'] as int,
       plateIn: json['plate_in'] as String,
-      checkedInAt: DateTime.parse(json['checked_in_at'] as String),
+      checkedInAt: Formatters.parseServer(json['checked_in_at'] as String),
       areaName: json['area_name'] as String,
     );
   }

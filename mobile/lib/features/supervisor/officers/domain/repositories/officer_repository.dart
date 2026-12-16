@@ -2,7 +2,7 @@ import '../../../../../core/entities/officer.dart';
 
 /// Kontrak pengelolaan data petugas.
 abstract class OfficerRepository {
-  /// `GET /api/officers` — termasuk petugas nonaktif bila [includeInactive].
+  /// `GET /api/officers`: termasuk petugas nonaktif bila [includeInactive].
   Future<List<Officer>> fetchOfficers({bool includeInactive = false});
 
   /// `POST /api/officers`.
@@ -14,7 +14,7 @@ abstract class OfficerRepository {
     String? phone,
   });
 
-  /// `PATCH /api/officers/{id}` — kata sandi, status aktif, atau peran.
+  /// `PATCH /api/officers/{id}`: kata sandi, status aktif, atau peran.
   Future<Officer> update(
     int id, {
     String? password,

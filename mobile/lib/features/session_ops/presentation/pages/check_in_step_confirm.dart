@@ -16,7 +16,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                     Text(
                       'GERBANG POS MASUK',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.8,
                         color: AppColors.spPrimary600,
@@ -46,7 +46,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                 child: Text(
                   _createdSession != null ? 'Sesi #${_createdSession!.id}' : 'Sesi Baru',
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary,
                   ),
@@ -64,13 +64,6 @@ extension _CheckInStepConfirm on _CheckInPageState {
               color: AppColors.spSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: const Color(0xCCDCE9FF)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +113,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                           const Text(
                             'Siap Check-In',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spSuccessInk,
                             ),
@@ -152,7 +145,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.6,
                                 color: AppColors.spInk2,
@@ -188,7 +181,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             Text(
                               'Format NIM Valid',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spSuccessInk,
                               ),
@@ -215,7 +208,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                       const Text(
                         'PLAT KENDARAAN TERDETEKSI',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1,
                           color: Color(0xFFCBDBF5),
@@ -227,7 +220,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                         padding: const EdgeInsets.symmetric(vertical: 8),
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.4),
-                          borderRadius: BorderRadius.circular(6),
+                          borderRadius: BorderRadius.circular(AppRadius.sm),
                           border: Border.all(color: const Color(0x4D727780)),
                         ),
                         child: Center(
@@ -265,7 +258,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             const Text(
                               'WAKTU MASUK',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -307,7 +300,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                             const Text(
                               'POS',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -365,7 +358,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                         child: Text(
                           'Identitas mahasiswa diverifikasi secara visual oleh petugas melalui KTM.',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF78350F),
                             height: 1.35,
@@ -394,7 +387,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                           child: Text(
                             _errorMessage!,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w600,
                               color: AppColors.spDangerInk,
                             ),
@@ -417,7 +410,7 @@ extension _CheckInStepConfirm on _CheckInPageState {
                     disabledForegroundColor: Colors.white70,
                     elevation: 0,
                     minimumSize: const Size.fromHeight(60),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
                   ),
                   icon: _isSubmitting
                       ? const SizedBox(

@@ -57,7 +57,7 @@ class ApiException implements Exception {
 
   bool get isNetwork => statusCode == 0;
 
-  /// Sesi/token tidak berlaku lagi — layar sebaiknya mengarahkan ke login.
+  /// Sesi/token tidak berlaku lagi: layar sebaiknya mengarahkan ke login.
   bool get isUnauthorized => statusCode == 401 || statusCode == 403;
 
   @override

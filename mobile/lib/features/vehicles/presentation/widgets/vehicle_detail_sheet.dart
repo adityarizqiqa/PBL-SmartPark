@@ -123,7 +123,7 @@ class VehicleDetailSheet extends StatelessWidget {
                       Text(
                         'Sedang Parkir',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spSuccessInk,
                         ),
@@ -151,7 +151,7 @@ class VehicleDetailSheet extends StatelessWidget {
                       const Text(
                         'Durasi Berjalan',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.spInk3,
                         ),

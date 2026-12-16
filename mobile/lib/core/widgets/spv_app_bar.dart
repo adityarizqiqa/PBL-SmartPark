@@ -27,13 +27,6 @@ class SpvAppBar extends StatelessWidget {
         border: const Border(
           bottom: BorderSide(color: AppColors.spBorder, width: 1),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -45,7 +38,7 @@ class SpvAppBar extends StatelessWidget {
               color: AppColors.spInk,
               tooltip: 'Kembali',
               padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             ),
             const SizedBox(width: 4),
           ],
@@ -81,7 +74,7 @@ class SpvAppBar extends StatelessWidget {
                     Text(
                       'Pengawas',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spPrimary700,
                       ),
@@ -96,7 +89,7 @@ class SpvAppBar extends StatelessWidget {
                 color: AppColors.spInk3,
                 tooltip: 'Keluar',
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               ),
             ],
           ),

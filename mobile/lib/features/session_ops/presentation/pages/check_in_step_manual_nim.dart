@@ -15,7 +15,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
             child: const Text(
               'MODE CADANGAN',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
                 color: AppColors.spPrimary,
@@ -45,15 +45,8 @@ extension _CheckInStepManualNim on _CheckInPageState {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               color: AppColors.spTint3,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: AppColors.spTint4),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
-              ],
+              borderRadius: BorderRadius.circular(AppRadius.lg),
+              border: Border.all(color: AppColors.spTint3),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,7 +60,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                       Text(
                         'Perhatian Petugas',
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spPrimary,
                         ),
@@ -76,7 +69,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                       Text(
                         'Input manual hanya digunakan sebagai cadangan saat QR gagal dibaca. Wajib melakukan verifikasi visual terhadap KTM mahasiswa.',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           color: AppColors.spInk2,
                           height: 1.4,
                         ),
@@ -97,13 +90,6 @@ extension _CheckInStepManualNim on _CheckInPageState {
               color: AppColors.spSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.spTint3),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +97,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                 const Text(
                   'NIM MAHASISWA',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.8,
                     color: AppColors.spPrimary,
@@ -137,7 +123,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
-                      borderSide: const BorderSide(color: AppColors.spTint4),
+                      borderSide: const BorderSide(color: AppColors.spTint3),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -159,7 +145,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                       child: Text(
                         'Pastikan petugas telah memeriksa KTM secara visual.',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk2,
                         ),
@@ -186,7 +172,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                             const Text(
                               'WAKTU INPUT',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -195,7 +181,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                             Text(
                               _clockNow,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -218,7 +204,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                             const Text(
                               'POS MASUK',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -229,7 +215,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spPrimary,
                               ),
@@ -254,15 +240,15 @@ extension _CheckInStepManualNim on _CheckInPageState {
                       const Text(
                         'PETUGAS',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk2,
                         ),
                       ),
                       Text(
-                        widget.officerName,
+                        _officerNameLabel,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk,
                         ),
@@ -311,7 +297,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                         Text(
                           'KTM Mahasiswa Telah Diperiksa Fisik',
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w700,
                             color: AppColors.spPrimary,
                           ),
@@ -320,7 +306,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
                         Text(
                           'Petugas memastikan identitas pemilik sesuai secara visual.',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w500,
                             color: AppColors.spInk2,
                           ),
@@ -343,7 +329,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
               foregroundColor: Colors.white,
               elevation: 0,
               minimumSize: const Size.fromHeight(56),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
             ),
             child: const Text(
               'LANJUT SCAN PLAT KENDARAAN',
@@ -368,7 +354,7 @@ extension _CheckInStepManualNim on _CheckInPageState {
             ),
             child: const Text(
               'Kembali ke Scan QR KTM',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
             ),
           ),
 

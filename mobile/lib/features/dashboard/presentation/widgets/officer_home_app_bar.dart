@@ -24,22 +24,12 @@ class OfficerHomeAppBar extends StatelessWidget {
         border: const Border(
           bottom: BorderSide(color: AppColors.spBorder, width: 1),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           const Expanded(
-            child: SmartParkBrand(
-              subtitle: 'Beranda Petugas',
-              tag: CampusTag(),
-            ),
+            child: SmartParkBrand(subtitle: 'Beranda Petugas'),
           ),
           Row(
             mainAxisSize: MainAxisSize.min,
@@ -73,7 +63,7 @@ class OfficerHomeAppBar extends StatelessWidget {
                     Text(
                       'Shift Aktif',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spSuccessInk,
                       ),
@@ -88,7 +78,7 @@ class OfficerHomeAppBar extends StatelessWidget {
                 color: AppColors.spInk3,
                 tooltip: 'Keluar',
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               ),
             ],
           ),

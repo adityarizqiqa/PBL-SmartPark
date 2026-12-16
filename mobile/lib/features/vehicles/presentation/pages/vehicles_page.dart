@@ -140,7 +140,7 @@ class _TabTrailing extends StatelessWidget {
             color: AppColors.spInk3,
             tooltip: 'Keluar',
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
           ),
         ],
       ],
@@ -179,7 +179,7 @@ class _Heading extends StatelessWidget {
             const SizedBox(width: 6),
             RichText(
               text: TextSpan(
-                style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+                style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
                 children: [
                   const TextSpan(text: 'Total '),
                   TextSpan(
@@ -214,14 +214,7 @@ class _FilterChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           color: AppColors.spPrimary,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.02),
-              blurRadius: 4,
-              offset: const Offset(0, 1),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(AppRadius.xl),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -235,7 +228,7 @@ class _FilterChip extends StatelessWidget {
             Text(
               'Semua ($total)',
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
@@ -259,13 +252,6 @@ class _SearchField extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: TextField(
         controller: controller,
@@ -393,19 +379,12 @@ class _ScanFab extends StatelessWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(AppRadius.pill),
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
           decoration: BoxDecoration(
             color: AppColors.spPrimary,
-            borderRadius: BorderRadius.circular(30),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.spPrimary.withValues(alpha: 0.35),
-                blurRadius: 16,
-                offset: const Offset(0, 8),
-              ),
-            ],
+            borderRadius: BorderRadius.circular(AppRadius.pill),
           ),
           child: const Row(
             mainAxisSize: MainAxisSize.min,
@@ -423,7 +402,7 @@ class _ScanFab extends StatelessWidget {
                   Text(
                     'Scan Check-Out',
                     style: TextStyle(
-                      fontSize: 13,
+                      fontSize: 15,
                       fontWeight: FontWeight.w800,
                       color: Colors.white,
                     ),
@@ -431,9 +410,9 @@ class _ScanFab extends StatelessWidget {
                   Text(
                     'Buka validasi keluar',
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.spTint5,
+                      color: AppColors.spTint3,
                     ),
                   ),
                 ],

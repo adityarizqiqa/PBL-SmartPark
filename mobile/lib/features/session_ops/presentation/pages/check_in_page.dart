@@ -16,6 +16,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/page_app_bar.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Screen for Check-In Vehicle Flow (Steps 1, 1-alt, 2, 3)
 /// Mapped from Figma prototypes:
@@ -38,10 +39,10 @@ class CheckInPage extends ConsumerStatefulWidget {
 
   const CheckInPage({
     super.key,
-    this.officerName = 'Budi Santoso',
+    this.officerName = '',
     this.officerRole = 'Petugas Gerbang',
     this.isSupervisor = false,
-    this.parkingLot = 'POS-UTAMA • Pos Parkir Utama',
+    this.parkingLot = '',
     this.initialStep = CheckInStep.ktm,
   });
 
@@ -176,9 +177,20 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
     _clockNow = Formatters.time(DateTime.now());
   }
 
-  String get _posShortCode => areaShortLabel(widget.parkingLot);
+  String get _officerNameLabel =>
+      widget.officerName.trim().isEmpty ? 'Petugas' : widget.officerName;
 
-  String get _posFullName => areaFullLabel(widget.parkingLot);
+  String get _officerFirstName => _officerNameLabel.split(' ').first;
+
+  String get _posShortCode {
+    final label = areaShortLabel(widget.parkingLot);
+    return label.isEmpty ? 'Lahan' : label;
+  }
+
+  String get _posFullName {
+    final label = areaFullLabel(widget.parkingLot);
+    return label.isEmpty ? 'Lahan belum dipilih' : label;
+  }
 
   void _copyNimToClipboard() {
     final nim = _nim.trim();
@@ -220,7 +232,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
           children: [
             const Text(
               'Ubah nomor plat bila hasil deteksi kamera kurang akurat:',
-              style: TextStyle(fontSize: 13, color: AppColors.spInk2),
+              style: TextStyle(fontSize: 15, color: AppColors.spInk2),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -310,7 +322,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
           children: [
             const Text(
               'Masukkan nomor induk mahasiswa yang sesuai:',
-              style: TextStyle(fontSize: 13, color: AppColors.spInk2),
+              style: TextStyle(fontSize: 15, color: AppColors.spInk2),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -748,7 +760,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         backgroundColor: AppColors.spSurface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.xl)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -779,7 +791,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
               'Kendaraan $displayPlate (NIM $displayNim) telah berhasil tercatat masuk di $displayArea.',
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 color: AppColors.spInk2,
                 height: 1.4,
               ),
@@ -789,7 +801,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               decoration: BoxDecoration(
                 color: AppColors.spTint1,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.md),
                 border: Border.all(color: AppColors.spTint3),
               ),
               child: Column(
@@ -800,7 +812,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       const Text(
                         'WAKTU MASUK',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk2,
                         ),
@@ -808,7 +820,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       Text(
                         displayTime,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spPrimary,
                         ),
@@ -822,7 +834,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       const Text(
                         'ID SESI',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spInk2,
                         ),
@@ -830,7 +842,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       Text(
                         sessionId,
                         style: const TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           fontWeight: FontWeight.w700,
                           color: AppColors.spPrimary600,
                         ),
@@ -854,7 +866,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                     style: OutlinedButton.styleFrom(
                       side: const BorderSide(color: AppColors.spBorder),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
@@ -863,7 +875,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       style: TextStyle(
                         color: AppColors.spPrimary,
                         fontWeight: FontWeight.w700,
-                        fontSize: 13,
+                        fontSize: 15,
                       ),
                     ),
                   ),
@@ -880,7 +892,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                        borderRadius: BorderRadius.circular(AppRadius.md),
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                     ),
@@ -888,7 +900,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                       'Ke Beranda',
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: 13,
+                        fontSize: 15,
                       ),
                     ),
                   ),
@@ -906,7 +918,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
                 label: const Text(
                   'Batalkan Check-In',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spDanger,
                   ),
@@ -949,7 +961,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
           children: [
             Text(
               'Sesi #$sessionId akan dibatalkan. NIM dan nomor plat akan segera bebas digunakan kembali.',
-              style: const TextStyle(fontSize: 13, color: AppColors.spInk2),
+              style: const TextStyle(fontSize: 15, color: AppColors.spInk2),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -957,7 +969,7 @@ class _CheckInPageState extends ConsumerState<CheckInPage>
               maxLines: 2,
               decoration: InputDecoration(
                 hintText: 'Tuliskan alasan pembatalan (contoh: salah input nomor plat/NIM)...',
-                hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+                hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
                 filled: true,
                 fillColor: AppColors.spTint1,
                 border: OutlineInputBorder(

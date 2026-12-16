@@ -41,7 +41,7 @@ class _PasswordFieldState extends State<PasswordField> {
             Text(
               'Wajib Diisi',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.5,
                 color: AppColors.spPrimary600,
@@ -91,11 +91,11 @@ class _PasswordFieldState extends State<PasswordField> {
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(color: AppColors.spInk3, width: 1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(color: AppColors.spInk3, width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),

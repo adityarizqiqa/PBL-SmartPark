@@ -83,10 +83,16 @@ class AreasController extends Notifier<AreasState> {
   }
 
   /// Menambah lahan baru; mengembalikan pesan galat atau `null` bila berhasil.
-  Future<String?> create({required String code, required String name}) async {
+  Future<String?> create({
+    required String code,
+    required String name,
+    int capacity = 0,
+  }) async {
     state = state.copyWith(isSaving: true, clearFailure: true);
     try {
-      await ref.read(areaRepositoryProvider).create(code: code, name: name);
+      await ref
+          .read(areaRepositoryProvider)
+          .create(code: code, name: name, capacity: capacity);
       await refresh();
       return null;
     } on Failure catch (failure) {
@@ -96,12 +102,43 @@ class AreasController extends Notifier<AreasState> {
     }
   }
 
-  /// Mengubah nama lahan.
-  Future<String?> rename(Area area, String name) async {
-    if (name.trim().isEmpty || name.trim() == area.name) return null;
+  /// Mengubah nama dan/atau kapasitas lahan.
+  Future<String?> updateDetails(
+    Area area, {
+    required String name,
+    required int capacity,
+  }) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return 'Nama lahan wajib diisi.';
+    final nameChanged = trimmed != area.name;
+    final capacityChanged = capacity != area.capacity;
+    if (!nameChanged && !capacityChanged) return null;
+
     state = state.copyWith(isSaving: true, clearFailure: true);
     try {
-      await ref.read(areaRepositoryProvider).update(area.id, name: name.trim());
+      await ref.read(areaRepositoryProvider).update(
+            area.id,
+            name: nameChanged ? trimmed : null,
+            capacity: capacityChanged ? capacity : null,
+          );
+      await refresh();
+      return null;
+    } on Failure catch (failure) {
+      return failure.message;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isSaving: false);
+    }
+  }
+
+  /// Menghapus lahan yang belum pernah dipakai shift atau sesi parkir.
+  Future<String?> delete(Area area) async {
+    if (state.hasOpenShift(area.id)) {
+      return 'Tutup shift terbuka di lahan ini terlebih dahulu.';
+    }
+
+    state = state.copyWith(isSaving: true, clearFailure: true);
+    try {
+      await ref.read(areaRepositoryProvider).delete(area.id);
       await refresh();
       return null;
     } on Failure catch (failure) {

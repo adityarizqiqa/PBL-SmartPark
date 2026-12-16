@@ -36,13 +36,6 @@ class LoginCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -158,7 +151,7 @@ class _LoadingBody extends StatelessWidget {
             Text(
               'Memuat data petugas & lahan...',
               style: TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: FontWeight.w500,
                 color: AppColors.spInk3,
               ),
@@ -193,7 +186,7 @@ class _ErrorBody extends StatelessWidget {
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 13,
+                fontSize: 15,
                 fontWeight: FontWeight.w600,
                 color: AppColors.spDanger,
               ),

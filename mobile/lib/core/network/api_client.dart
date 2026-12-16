@@ -22,7 +22,7 @@ class ApiClient {
         baseUrl = baseUrl ?? defaultBaseUrl,
         _tokens = tokens;
 
-  static const String _defaultRemoteBaseUrl = 'http://4.213.226.116:9876';
+  static const String _defaultRemoteBaseUrl = 'https://smartpark.bold-fox.nyc.boxd.sh';
 
   /// Alamat dasar efektif: `--dart-define=API_BASE_URL` bila ada, jika tidak
   /// alamat remote backend SmartPark.
@@ -88,7 +88,12 @@ class ApiClient {
         ));
   }
 
-  /// Mengirim `multipart/form-data` — dipakai check-in dan check-out yang
+  /// Menghapus sumber daya; backend membalas 204 tanpa isi.
+  Future<dynamic> delete(String path) {
+    return _send(() => _client.delete(_uri(path), headers: _headers()));
+  }
+
+  /// Mengirim `multipart/form-data`: dipakai check-in dan check-out yang
   /// menyertakan foto plat. Nilai `null` dilewati.
   Future<dynamic> postMultipart(
     String path, {

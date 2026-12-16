@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/history_filter.dart';
+import '../../../../core/utils/formatters.dart';
 
 /// Kartu judul + ringkasan harian.
 class HistoryBanner extends StatelessWidget {
@@ -27,9 +28,9 @@ class HistoryBanner extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.spInfoBg,
+        color: AppColors.spTint1,
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: AppColors.spInfoBorder),
+        border: Border.all(color: AppColors.spTint3),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,7 +40,7 @@ class HistoryBanner extends StatelessWidget {
               const Text(
                 'RIWAYAT SESI',
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spPrimary700,
@@ -50,7 +51,7 @@ class HistoryBanner extends StatelessWidget {
                 width: 4,
                 height: 4,
                 decoration: const BoxDecoration(
-                  color: AppColors.spInfoDot,
+                  color: AppColors.spPrimary600,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -58,7 +59,7 @@ class HistoryBanner extends StatelessWidget {
               const Text(
                 'Pos Operasional',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: AppColors.spInk2,
                 ),
@@ -86,7 +87,7 @@ class HistoryBanner extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 12,
+              fontSize: 14,
               fontWeight: FontWeight.w500,
               color: AppColors.spSlate,
             ),
@@ -177,7 +178,7 @@ class _SummaryBox extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 9,
+              fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.5,
               color: labelColor,
@@ -214,7 +215,7 @@ class HistoryFilters extends StatelessWidget {
   final ValueChanged<HistoryStatusFilter> onStatusChanged;
 
   Future<void> _pickDate(BuildContext context) async {
-    final now = DateTime.now();
+    final now = Formatters.nowWib();
     final picked = await showDatePicker(
       context: context,
       initialDate: now,
@@ -360,7 +361,7 @@ class HistorySearchBar extends StatelessWidget {
         decoration: InputDecoration(
           hintText: 'Cari NIM atau Plat Nomor...',
           hintStyle:
-              const TextStyle(fontSize: 13, color: AppColors.spInk4),
+              const TextStyle(fontSize: 15, color: AppColors.spInk4),
           prefixIcon: const Icon(
             Icons.search_rounded,
             size: 20,

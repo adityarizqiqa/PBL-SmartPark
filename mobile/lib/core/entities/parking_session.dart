@@ -1,3 +1,4 @@
+import '../utils/formatters.dart';
 /// Ringkasan petugas penanggung jawab sebuah sesi.
 class SessionOfficer {
   final int assignmentId;
@@ -42,7 +43,7 @@ class SessionEvent {
       actorName: json['actor_name'] as String,
       createdAt: json['created_at'] == null
           ? null
-          : DateTime.parse(json['created_at'] as String),
+          : Formatters.parseServer(json['created_at'] as String),
     );
   }
 }
@@ -90,10 +91,10 @@ class SessionDetail {
       nim: json['nim'] as String,
       plateIn: json['plate_in'] as String,
       plateOut: json['plate_out'] as String?,
-      checkedInAt: DateTime.parse(json['checked_in_at'] as String),
+      checkedInAt: Formatters.parseServer(json['checked_in_at'] as String),
       checkedOutAt: json['checked_out_at'] == null
           ? null
-          : DateTime.parse(json['checked_out_at'] as String),
+          : Formatters.parseServer(json['checked_out_at'] as String),
       status: json['status'] as String,
       matchMethod: json['match_method'] as String?,
       verificationNote: json['verification_note'] as String?,

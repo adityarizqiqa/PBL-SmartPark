@@ -21,8 +21,6 @@ class OfficersState {
   final Failure? failure;
 
   int get activeCount => officers.where((o) => o.isActive).length;
-  int get missingPasswordCount =>
-      officers.where((o) => !o.hasPassword).length;
 
   bool isOnDuty(int officerId) => onDutyOfficerIds.contains(officerId);
 

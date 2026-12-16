@@ -45,7 +45,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
     return _history.where((shift) {
       if (areaId != 0 && shift.parkingAreaId != areaId) return false;
       if (date != null) {
-        final local = shift.startedAt.toLocal();
+        final local = Formatters.toWib(shift.startedAt);
         if (local.year != date.year ||
             local.month != date.month ||
             local.day != date.day) {
@@ -66,12 +66,12 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
   }
 
   Future<void> _pickDate() async {
-    final now = DateTime.now();
+    final now = Formatters.nowWib();
     var first = DateTime(now.year - 2);
     final shifts = _history;
     if (shifts.isNotEmpty) {
       final earliest = shifts
-          .map((shift) => shift.startedAt.toLocal())
+          .map((shift) => Formatters.toWib(shift.startedAt))
           .reduce((a, b) => a.isBefore(b) ? a : b);
       final candidate = DateTime(earliest.year, earliest.month, earliest.day);
       if (candidate.isBefore(first)) first = candidate;
@@ -164,13 +164,6 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
       child: Row(
         children: [
@@ -208,7 +201,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                           ? '${_filtered.length} dari ${_history.length} shift'
                           : '${_history.length} shift sudah ditutup',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.spInk2,
                   ),
                 ),
@@ -223,7 +216,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
   Widget _buildFilters() {
     final options = _areaOptions;
     const labelStyle = TextStyle(
-      fontSize: 11,
+      fontSize: 13,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.3,
       color: AppColors.spInk3,
@@ -234,7 +227,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.spSurface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.spBorder),
       ),
       child: Column(
@@ -252,7 +245,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                 child: Text(
                   'Filter Riwayat',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -269,7 +262,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                   ),
                   child: const Text(
                     'Reset',
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                   ),
                 ),
             ],
@@ -297,11 +290,11 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                         ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide.none,
+                          borderSide: BorderSide(color: AppColors.spInk3, width: 1),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
-                          borderSide: BorderSide.none,
+                          borderSide: BorderSide(color: AppColors.spInk3, width: 1),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -321,7 +314,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                           child: Text(
                             'Semua Pos',
                             style: TextStyle(
-                              fontSize: 13,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                               color: AppColors.spInk,
                             ),
@@ -334,7 +327,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                             child: Text(
                               option.value,
                               style: const TextStyle(
-                                fontSize: 13,
+                                fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk,
                               ),
@@ -384,7 +377,7 @@ class _ShiftHistoryPageState extends ConsumerState<ShiftHistoryPage> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk,
                               ),
@@ -477,13 +470,6 @@ class _ShiftHistoryCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -511,7 +497,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                 child: const Text(
                   'DITUTUP',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.5,
                     color: AppColors.spInk2,
@@ -524,7 +510,7 @@ class _ShiftHistoryCard extends StatelessWidget {
           Text(
             Formatters.dayDate(shift.startedAt),
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
               color: AppColors.spInk3,
             ),
@@ -551,7 +537,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                         : '${Formatters.clock(shift.startedAt)} – '
                             '${Formatters.clock(endedAt)} WIB',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       letterSpacing: 0.3,
                       color: AppColors.spInk2,
@@ -562,7 +548,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                   Text(
                     Formatters.elapsed(shift.startedAt, endedAt),
                     style: const TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spPrimary700,
                     ),
@@ -586,7 +572,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                       ? 'Tidak ada petugas tercatat.'
                       : 'Petugas: ${officers.join(', ')}',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                     color: AppColors.spInk2,
                   ),
@@ -610,7 +596,7 @@ class _ShiftHistoryCard extends StatelessWidget {
                 child: Text(
                   note,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     height: 1.4,
                     color: isWarning ? AppColors.spWarn : AppColors.spInk2,
                   ),

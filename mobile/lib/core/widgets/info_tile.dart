@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Baris `label — nilai` dengan ikon di kiri.
+/// Baris `label: nilai` dengan ikon di kiri.
 class InfoTile extends StatelessWidget {
   const InfoTile({
     super.key,
@@ -26,7 +26,7 @@ class InfoTile extends StatelessWidget {
         Text(
           title,
           style: const TextStyle(
-            fontSize: 13,
+            fontSize: 15,
             color: AppColors.spInk3,
             fontWeight: FontWeight.w500,
           ),
@@ -38,7 +38,7 @@ class InfoTile extends StatelessWidget {
             textAlign: TextAlign.right,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 13,
+              fontSize: 15,
               color: valueColor ?? AppColors.spInk,
               fontWeight: FontWeight.w700,
             ),

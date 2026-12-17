@@ -150,7 +150,7 @@ class _TabAppBar extends StatelessWidget {
               color: AppColors.spInk3,
               tooltip: 'Keluar',
               padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
             ),
           ],
         ],

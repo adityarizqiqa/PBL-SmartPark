@@ -34,13 +34,6 @@ class SessionCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,12 +57,12 @@ class SessionCard extends StatelessWidget {
                         color: isManual
                             ? AppColors.spWarnBg
                             : AppColors.spNeutralBg,
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(AppRadius.sm),
                       ),
                       child: Text(
                         isManual ? 'Disetujui Manual' : 'Sesi Selesai',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: isManual ? AppColors.spWarn : AppColors.spSlate,
                         ),
@@ -83,7 +76,7 @@ class SessionCard extends StatelessWidget {
                 '#${item.id}',
                 style: const TextStyle(
                   fontFamily: 'RobotoMono',
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk3,
                 ),
@@ -104,31 +97,33 @@ class SessionCard extends StatelessWidget {
               border: Border.all(color: AppColors.spBorder),
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Row(
-                  children: [
-                    Icon(
-                      Icons.badge_outlined,
-                      size: 14,
-                      color: AppColors.spPrimary700,
-                    ),
-                    SizedBox(width: 6),
-                    Text(
-                      'NIM Mahasiswa:',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        color: AppColors.spSlate,
-                      ),
-                    ),
-                  ],
+                const Icon(
+                  Icons.badge_outlined,
+                  size: 14,
+                  color: AppColors.spPrimary700,
                 ),
+                const SizedBox(width: 6),
+                const Expanded(
+                  child: Text(
+                    'NIM Mahasiswa:',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.spSlate,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 Text(
                   item.nim,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontFamily: 'RobotoMono',
-                    fontSize: 11,
+                    fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spNavy,
                   ),
@@ -150,9 +145,9 @@ class SessionCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: BoxDecoration(
-                color: AppColors.spInfoBg,
+                color: AppColors.spTint1,
                 borderRadius: BorderRadius.circular(AppRadius.md),
-                border: Border.all(color: AppColors.spInfoBorder),
+                border: Border.all(color: AppColors.spTint3),
               ),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -160,7 +155,7 @@ class SessionCard extends StatelessWidget {
                   Text(
                     'Lihat Detail Sesi',
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spPrimary,
                     ),
@@ -207,9 +202,9 @@ class _VerifiedPlate extends StatelessWidget {
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
-                    color: AppColors.spInfoBg,
-                    borderRadius: BorderRadius.circular(6),
-                    border: Border.all(color: AppColors.spInfoBorder),
+                    color: AppColors.spTint1,
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    border: Border.all(color: AppColors.spTint3),
                   ),
                   child: const Icon(
                     Icons.directions_car_rounded,
@@ -225,7 +220,7 @@ class _VerifiedPlate extends StatelessWidget {
                       const Text(
                         'PLAT TERVERIFIKASI',
                         style: TextStyle(
-                          fontSize: 9,
+                          fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: AppColors.spInk3,
                         ),
@@ -267,7 +262,7 @@ class _ComparePlates extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.spDangerBg,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: AppColors.spInfoBorder),
+        border: Border.all(color: AppColors.spTint3),
       ),
       child: Column(
         children: [
@@ -285,7 +280,7 @@ class _ComparePlates extends StatelessWidget {
                   Text(
                     'Plat Check-In:',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spSlate,
                     ),
@@ -295,7 +290,7 @@ class _ComparePlates extends StatelessWidget {
               PlateChip(plate: item.plateIn, dense: true),
             ],
           ),
-          const Divider(height: 12, color: AppColors.spInfoBorder),
+          const Divider(height: 12, color: AppColors.spTint3),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -310,7 +305,7 @@ class _ComparePlates extends StatelessWidget {
                   Text(
                     'Plat Check-Out:',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 13,
                       fontWeight: FontWeight.w700,
                       color: AppColors.spDangerInk,
                     ),
@@ -362,7 +357,7 @@ class _NoteBanner extends StatelessWidget {
             child: Text(
               'Catatan: $note',
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: isManual ? AppColors.spWarnInk : AppColors.spSlate,
               ),
@@ -385,9 +380,9 @@ class _TimePanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.spInfoBg,
+        color: AppColors.spTint1,
         borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: AppColors.spInfoBorder),
+        border: Border.all(color: AppColors.spTint3),
       ),
       child: Row(
         children: [
@@ -397,7 +392,7 @@ class _TimePanel extends StatelessWidget {
               value: Formatters.time(item.checkedInAt),
             ),
           ),
-          Container(width: 1, height: 26, color: AppColors.spInfoBorder),
+          Container(width: 1, height: 26, color: AppColors.spTint3),
           Expanded(
             child: _TimeCell(
               label: 'KELUAR',
@@ -406,7 +401,7 @@ class _TimePanel extends StatelessWidget {
                   : Formatters.time(item.checkedOutAt!),
             ),
           ),
-          Container(width: 1, height: 26, color: AppColors.spInfoBorder),
+          Container(width: 1, height: 26, color: AppColors.spTint3),
           Expanded(
             child: _TimeCell(
               label: 'DURASI PARKIR',
@@ -434,7 +429,7 @@ class _TimeCell extends StatelessWidget {
         Text(
           label,
           style: TextStyle(
-            fontSize: 9,
+            fontSize: 11,
             fontWeight: FontWeight.w700,
             color: color ?? AppColors.spInk2,
           ),
@@ -444,7 +439,7 @@ class _TimeCell extends StatelessWidget {
           value,
           style: TextStyle(
             fontFamily: 'RobotoMono',
-            fontSize: 11,
+            fontSize: 13,
             fontWeight: FontWeight.w700,
             color: color ?? AppColors.spNavy,
           ),
@@ -520,12 +515,16 @@ class PaginationBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
-            rangeLabel,
-            style: const TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.spInk3,
+          Flexible(
+            child: Text(
+              rangeLabel,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.spInk3,
+              ),
             ),
           ),
           Row(
@@ -537,7 +536,7 @@ class PaginationBar extends StatelessWidget {
                 color: AppColors.spPrimary,
                 disabledColor: AppColors.spBorder,
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               ),
               Container(
                 padding:
@@ -549,7 +548,7 @@ class PaginationBar extends StatelessWidget {
                 child: Text(
                   '$pageNumber / $pageCount',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary700,
                   ),
@@ -562,7 +561,7 @@ class PaginationBar extends StatelessWidget {
                 color: AppColors.spPrimary,
                 disabledColor: AppColors.spBorder,
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               ),
             ],
           ),

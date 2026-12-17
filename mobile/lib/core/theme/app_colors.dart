@@ -22,15 +22,15 @@ class AppColors {
   static const Color spPrimary700 = Color(0xFF154C79);
   static const Color spPrimary800 = Color(0xFF004B73);
 
-  // Blue Tints
+  // Blue Tints: tiga tingkat saja, dipakai menurut kedekatan dengan latar.
   static const Color spTint1 = Color(0xFFEFF4FF);
   static const Color spTint2 = Color(0xFFE5EEFF);
   static const Color spTint3 = Color(0xFFDCE9FF);
-  static const Color spTint4 = Color(0xFFD3E4FE);
-  static const Color spTint5 = Color(0xFFCCE5FF);
-  static const Color spInfoBg = Color(0xFFEFF6FF);
-  static const Color spInfoBorder = Color(0xFFBFDBFE);
-  static const Color spInfoDot = Color(0xFF2563EB);
+  static const Color spTint4 = spTint3;
+  static const Color spTint5 = spTint3;
+  static const Color spInfoBg = spTint1;
+  static const Color spInfoBorder = spTint3;
+  static const Color spInfoDot = spPrimary600;
   // Borders
   static const Color spBorder = Color(0xFFE2E8F0);
   static const Color spBorderSoft = Color(0x99DCE9FF);

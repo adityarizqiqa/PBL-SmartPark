@@ -38,7 +38,7 @@ class AreaPickerField extends StatelessWidget {
               child: Text(
                 'Diperlukan untuk petugas gerbang.',
                 textAlign: TextAlign.right,
-                style: TextStyle(fontSize: 11, color: AppColors.spInk3),
+                style: TextStyle(fontSize: 13, color: AppColors.spInk3),
               ),
             ),
           ],
@@ -61,11 +61,11 @@ class AreaPickerField extends StatelessWidget {
             ),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(color: AppColors.spInk3, width: 1),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(color: AppColors.spInk3, width: 1),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),

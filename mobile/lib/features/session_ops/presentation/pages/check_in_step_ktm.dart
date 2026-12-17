@@ -16,13 +16,6 @@ extension _CheckInStepKtm on _CheckInPageState {
               color: AppColors.spSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.spTint3),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -30,36 +23,47 @@ extension _CheckInStepKtm on _CheckInPageState {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFD0E4FF),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Text(
-                        'LANGKAH 1 DARI 3',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                          color: Color(0xFF001D35),
+                    Flexible(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFD0E4FF),
+                          borderRadius: BorderRadius.circular(AppRadius.xl),
+                        ),
+                        child: const Text(
+                          'LANGKAH 1 DARI 3',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.5,
+                            color: Color(0xFF001D35),
+                          ),
                         ),
                       ),
                     ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: const [
-                        Icon(Icons.qr_code_scanner, size: 14, color: AppColors.spPrimary600),
-                        SizedBox(width: 4),
-                        Text(
-                          'Scan KTM',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.spPrimary600,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Icon(Icons.qr_code_scanner, size: 14, color: AppColors.spPrimary600),
+                          SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              'Scan KTM',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.spPrimary600,
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -81,7 +85,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                       child: Container(
                         height: 8,
                         decoration: BoxDecoration(
-                          color: AppColors.spTint4,
+                          color: AppColors.spTint3,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -91,7 +95,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                       child: Container(
                         height: 8,
                         decoration: BoxDecoration(
-                          color: AppColors.spTint4,
+                          color: AppColors.spTint3,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -104,15 +108,15 @@ extension _CheckInStepKtm on _CheckInPageState {
                     const Text(
                       'PETUGAS: ',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk2,
                       ),
                     ),
                     Text(
-                      widget.officerName,
+                      _officerNameLabel,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: AppColors.spInk,
                       ),
@@ -133,7 +137,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                 const Text(
                   'Arahkan QR Code pada KTM mahasiswa ke area pemindaian.',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     color: AppColors.spInk2,
                   ),
                 ),
@@ -151,13 +155,6 @@ extension _CheckInStepKtm on _CheckInPageState {
               color: const Color(0xFF0C1622),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppColors.spTint3, width: 2),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.15),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
             ),
             child: Stack(
               children: [
@@ -193,7 +190,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               textAlign: TextAlign.center,
                               style: const TextStyle(
                                 color: Colors.white,
-                                fontSize: 13,
+                                fontSize: 15,
                                 height: 1.4,
                               ),
                             ),
@@ -211,14 +208,14 @@ extension _CheckInStepKtm on _CheckInPageState {
                                       vertical: 10,
                                     ),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
                                     ),
                                   ),
                                   icon: const Icon(Icons.refresh_rounded, size: 18),
                                   label: const Text(
                                     'Coba Lagi',
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -236,13 +233,13 @@ extension _CheckInStepKtm on _CheckInPageState {
                                       vertical: 10,
                                     ),
                                     shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(10),
+                                      borderRadius: BorderRadius.circular(AppRadius.md),
                                     ),
                                   ),
                                   child: const Text(
                                     'Input Manual',
                                     style: TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 15,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -376,6 +373,8 @@ extension _CheckInStepKtm on _CheckInPageState {
                                                 gradient: LinearGradient(
                                                   begin: Alignment.topCenter,
                                                   end: Alignment.bottomCenter,
+                                                  // Glow pendek mengikuti garis pindai:
+                                                  // satu-satunya animasi di layar ini.
                                                   colors: [
                                                     AppColors.spScan.withValues(alpha: 0.25),
                                                     Colors.transparent,
@@ -387,13 +386,6 @@ extension _CheckInStepKtm on _CheckInPageState {
                                               height: 2,
                                               decoration: BoxDecoration(
                                                 color: AppColors.spScan,
-                                                boxShadow: [
-                                                  BoxShadow(
-                                                    color: AppColors.spScan,
-                                                    blurRadius: 8,
-                                                    spreadRadius: 1,
-                                                  ),
-                                                ],
                                               ),
                                             ),
                                           ],
@@ -419,60 +411,68 @@ extension _CheckInStepKtm on _CheckInPageState {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: const Color(0xD9213145),
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
-                        ),
-                        child: ValueListenableBuilder<MobileScannerState>(
-                          valueListenable: _qrController,
-                          builder: (context, state, _) {
-                            final hasErr = state.error != null;
-                            final dotColor = hasErr
-                                ? AppColors.spDanger
-                                : (_lastQrCode.isNotEmpty ? AppColors.spSuccess : AppColors.spScan);
-                            final text = hasErr
-                                ? 'Kamera Bermasalah'
-                                : (_lastQrCode.isEmpty ? 'Mencari QR Code…' : 'QR Code Terdeteksi');
-                            return Row(
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: dotColor,
-                                    shape: BoxShape.circle,
+                      Flexible(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color: const Color(0xD9213145),
+                            borderRadius: BorderRadius.circular(AppRadius.xl),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+                          ),
+                          child: ValueListenableBuilder<MobileScannerState>(
+                            valueListenable: _qrController,
+                            builder: (context, state, _) {
+                              final hasErr = state.error != null;
+                              final dotColor = hasErr
+                                  ? AppColors.spDanger
+                                  : (_lastQrCode.isNotEmpty ? AppColors.spSuccess : AppColors.spScan);
+                              final text = hasErr
+                                  ? 'Kamera Bermasalah'
+                                  : (_lastQrCode.isEmpty ? 'Mencari QR Code…' : 'QR Code Terdeteksi');
+                              return Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 8,
+                                    height: 8,
+                                    decoration: BoxDecoration(
+                                      color: dotColor,
+                                      shape: BoxShape.circle,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  text,
-                                  style: const TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
+                                  const SizedBox(width: 6),
+                                  Flexible(
+                                    child: Text(
+                                      text,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ],
-                            );
-                          },
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
+                      const SizedBox(width: 8),
                       Row(
                         children: [
                           InkWell(
                             onTap: _toggleQrTorch,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppRadius.xl),
                             child: Container(
-                              height: 36,
+                              height: 44,
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
                                 color: _flashlightOn
                                     ? Colors.amber.withValues(alpha: 0.3)
                                     : const Color(0xCC213145),
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(AppRadius.xl),
                                 border: Border.all(
                                   color: _flashlightOn
                                       ? Colors.amber
@@ -490,7 +490,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   Text(
                                     'Senter',
                                     style: TextStyle(
-                                      fontSize: 11,
+                                      fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       color: _flashlightOn ? Colors.amber : Colors.white,
                                     ),
@@ -531,7 +531,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                                   'Jarak 15 – 25 cm',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 10, color: Colors.white70),
+                                  style: TextStyle(fontSize: 12, color: Colors.white70),
                                 ),
                               ),
                             ],
@@ -559,7 +559,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'Kamera Aktif',
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF6EE7B7),
                               ),
@@ -583,13 +583,6 @@ extension _CheckInStepKtm on _CheckInPageState {
               color: AppColors.spSurface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.spTint3),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -651,7 +644,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                           const Text(
                             'Format NIM Valid',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spSuccessInk,
                             ),
@@ -684,7 +677,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: 0.8,
                                 color: AppColors.spInk2,
@@ -762,7 +755,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'WAKTU SCAN',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -771,7 +764,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             Text(
                               _clockNow,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -795,7 +788,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'POS MASUK',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
@@ -806,7 +799,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -830,18 +823,18 @@ extension _CheckInStepKtm on _CheckInPageState {
                             const Text(
                               'PETUGAS',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk2,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              widget.officerName.split(' ').first,
+                              _officerFirstName,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.spInk,
                               ),
@@ -860,7 +853,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     color: AppColors.spWarnBg,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: const Color(0xCCFDE68A)),
                   ),
                   child: Row(
@@ -876,7 +869,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                         child: Text(
                           'Catatan: Identitas mahasiswa diverifikasi secara visual oleh petugas melalui KTM.',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: Color(0xFF78350F),
                             height: 1.35,
@@ -900,7 +893,7 @@ extension _CheckInStepKtm on _CheckInPageState {
               foregroundColor: Colors.white,
               elevation: 0,
               minimumSize: const Size.fromHeight(56),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -940,7 +933,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                   icon: const Icon(Icons.refresh_rounded, size: 18),
                   label: const Text(
                     'Pindai Ulang',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -960,7 +953,7 @@ extension _CheckInStepKtm on _CheckInPageState {
                   icon: const Icon(Icons.keyboard_outlined, size: 18),
                   label: const Text(
                     'Ketik NIM Manual',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),

@@ -183,7 +183,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
   String get _durationText {
     final session = _session;
     if (session == null) return '--';
-    return Formatters.elapsed(session.checkedInAt.toLocal(), _scanOutAt);
+    return Formatters.elapsed(session.checkedInAt, _scanOutAt);
   }
 
   String get _sessionId {
@@ -705,7 +705,7 @@ class _CheckOutPageState extends ConsumerState<CheckOutPage>
               Text(
                 label,
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: isDanger ? AppColors.spDangerInk : AppColors.spInk2,
                 ),

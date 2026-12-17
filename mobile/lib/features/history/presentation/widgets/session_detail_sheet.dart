@@ -124,7 +124,7 @@ class SessionDetailSheet extends StatelessWidget {
                         const Text(
                           'Durasi Parkir',
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.spInk3,
                           ),
@@ -166,7 +166,7 @@ class SessionDetailSheet extends StatelessWidget {
                           Text(
                             'Plat Keluar:',
                             style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 14,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spDangerInk,
                             ),
@@ -224,7 +224,7 @@ class SessionDetailSheet extends StatelessWidget {
                   child: Text(
                     'Catatan: ${item.verificationNote}',
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w500,
                       color: AppColors.spWarnInk,
                     ),

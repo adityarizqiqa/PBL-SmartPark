@@ -31,13 +31,6 @@ class VehicleCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.spBorderMid),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +64,7 @@ class VehicleCard extends StatelessWidget {
                           const Text(
                             'NIM',
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                               color: AppColors.spInk2,
@@ -116,7 +109,7 @@ class VehicleCard extends StatelessWidget {
                     const Text(
                       'Durasi Berjalan',
                       style: TextStyle(
-                        fontSize: 10,
+                        fontSize: 12,
                         fontWeight: FontWeight.w700,
                         letterSpacing: 0.3,
                         color: AppColors.spInk2,
@@ -139,7 +132,7 @@ class VehicleCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.spTint4,
+              color: AppColors.spTint3,
               borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Row(
@@ -172,7 +165,7 @@ class VehicleCard extends StatelessWidget {
                     onPressed: onDetail,
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.spPrimary700,
-                      side: const BorderSide(color: AppColors.spInfoBorder),
+                      side: const BorderSide(color: AppColors.spTint3),
                       backgroundColor: AppColors.spTint3,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(AppRadius.md),
@@ -182,7 +175,7 @@ class VehicleCard extends StatelessWidget {
                     label: const Text(
                       'Detail Sesi',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -199,7 +192,7 @@ class VehicleCard extends StatelessWidget {
                     label: const Text(
                       'Check-Out',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -234,7 +227,7 @@ class _Meta extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                  fontSize: 9,
+                  fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spInk2,
@@ -245,7 +238,7 @@ class _Meta extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 15,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk,
                 ),
@@ -281,7 +274,7 @@ class _ParkedPill extends StatelessWidget {
           Text(
             'Sedang Parkir',
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.spSuccessInk,
             ),
@@ -309,13 +302,6 @@ class PlateBadge extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.spNavy,
         borderRadius: BorderRadius.circular(large ? 8 : 8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.15),
-            blurRadius: 3,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
       child: Text(
         plate,

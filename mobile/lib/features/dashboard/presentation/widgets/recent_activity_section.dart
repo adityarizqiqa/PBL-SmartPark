@@ -33,7 +33,7 @@ class RecentActivitySection extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.6,
                     color: AppColors.spPrimary,
@@ -52,7 +52,7 @@ class RecentActivitySection extends StatelessWidget {
               child: const Text(
                 'Lihat Semua',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spPrimary600,
                 ),
@@ -121,13 +121,6 @@ class _ActivityCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
       ),
       child: Column(
         children: [
@@ -145,7 +138,7 @@ class _ActivityCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                           color: AppColors.spInk3,
                         ),
@@ -163,7 +156,7 @@ class _ActivityCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: AppColors.spTint1,
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(AppRadius.sm),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -180,7 +173,7 @@ class _ActivityCard extends StatelessWidget {
                     Text(
                       time,
                       style: const TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
                         color: AppColors.spInk2,
                       ),
@@ -195,7 +188,7 @@ class _ActivityCard extends StatelessWidget {
                     Text(
                       label,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: color,
                       ),
@@ -219,7 +212,7 @@ class _DirectionChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final background =
-        isCheckIn ? AppColors.spTint4 : AppColors.spTint5;
+        isCheckIn ? AppColors.spTint3 : AppColors.spTint3;
     final foreground =
         isCheckIn ? AppColors.spPrimary700 : AppColors.spPrimary800;
 
@@ -241,7 +234,7 @@ class _DirectionChip extends StatelessWidget {
           Text(
             isCheckIn ? 'Masuk' : 'Keluar',
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: foreground,
             ),
@@ -264,20 +257,13 @@ class PlateBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
         color: AppColors.spNavy,
-        borderRadius: BorderRadius.circular(6),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.1),
-            blurRadius: 2,
-            offset: const Offset(0, 1),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadius.sm),
       ),
       child: Text(
         plate,
         style: const TextStyle(
           fontFamily: 'RobotoMono',
-          fontSize: 12,
+          fontSize: 14,
           fontWeight: FontWeight.w800,
           letterSpacing: 0.5,
           color: Colors.white,

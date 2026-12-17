@@ -13,10 +13,10 @@ abstract class SessionRepository {
     String? clientRequestId,
   });
 
-  /// `GET /api/sessions/lookup` — plat persis, plat mirip, lalu NIM.
+  /// `GET /api/sessions/lookup`: plat persis, plat mirip, lalu NIM.
   Future<LookupResult> lookup({required String plate, String? nim});
 
-  /// `GET /api/sessions/{id}/photo/{side}` — snapshot plat tersimpan.
+  /// `GET /api/sessions/{id}/photo/{side}`: snapshot plat tersimpan.
   ///
   /// Mengembalikan `null` bila foto tidak tersedia (belum diambil).
   Future<Uint8List?> sessionPhoto(int id, String side);
@@ -34,9 +34,9 @@ abstract class SessionRepository {
     String? photoPath,
   });
 
-  /// `POST /api/sessions/{id}/reject` — sesi tetap aktif.
+  /// `POST /api/sessions/{id}/reject`: sesi tetap aktif.
   Future<SessionDetail> reject(int id, {required String note});
 
-  /// `POST /api/sessions/{id}/void` — membatalkan sesi yang salah dibuat.
+  /// `POST /api/sessions/{id}/void`: membatalkan sesi yang salah dibuat.
   Future<SessionDetail> voidSession(int id, {required String note});
 }

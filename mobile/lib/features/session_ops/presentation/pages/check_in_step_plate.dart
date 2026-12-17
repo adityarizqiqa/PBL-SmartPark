@@ -14,7 +14,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: const Color(0xFFD0E4FF),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppRadius.xl),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -34,7 +34,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 13,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.5,
                             color: Color(0xFF114976),
@@ -49,7 +49,7 @@ extension _CheckInStepPlate on _CheckInPageState {
               const Text(
                 'Langkah 2 dari 3',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spPrimary600,
                 ),
@@ -86,7 +86,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                 child: Container(
                   height: 6,
                   decoration: BoxDecoration(
-                    color: AppColors.spTint4,
+                    color: AppColors.spTint3,
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -120,13 +120,6 @@ extension _CheckInStepPlate on _CheckInPageState {
             decoration: BoxDecoration(
               color: const Color(0xFF213145),
               borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.12),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: Stack(
               fit: StackFit.expand,
@@ -158,7 +151,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                       _plateCamError!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 15,
                         color: Colors.white.withValues(alpha: 0.8),
                         height: 1.4,
                       ),
@@ -179,7 +172,8 @@ extension _CheckInStepPlate on _CheckInPageState {
                     ),
                   ),
 
-                // Gradient Overlay
+                // Scrim gelap di atas dan bawah gambar kamera supaya kontrol
+                // putih tetap terbaca apa pun isi bingkai.
                 Container(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -206,13 +200,6 @@ extension _CheckInStepPlate on _CheckInPageState {
                         height: 2,
                         decoration: BoxDecoration(
                           color: AppColors.spScan,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.spScan,
-                              blurRadius: 10,
-                              spreadRadius: 2,
-                            ),
-                          ],
                         ),
                       ),
                     );
@@ -295,7 +282,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                                 Text(
                                   _platePreviewing ? 'Pratinjau' : 'Foto Plat',
                                   style: const TextStyle(
-                                    fontSize: 11,
+                                    fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Colors.white,
                                   ),
@@ -330,7 +317,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             Text(
                               'Auto-Focus Aktif',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.white,
                               ),
@@ -340,10 +327,10 @@ extension _CheckInStepPlate on _CheckInPageState {
                       ),
                       InkWell(
                         onTap: _togglePlateTorch,
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(AppRadius.xl),
                         child: Container(
-                          width: 36,
-                          height: 36,
+                          width: 44,
+                          height: 44,
                           decoration: BoxDecoration(
                             color: _flashlightOn
                                 ? Colors.amber.withValues(alpha: 0.3)
@@ -392,7 +379,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                                     ? 'Kamera Smartphone Aktif'
                                     : 'Menyiapkan kamera…',
                             style: const TextStyle(
-                              fontSize: 11,
+                              fontSize: 13,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk,
                             ),
@@ -414,13 +401,6 @@ extension _CheckInStepPlate on _CheckInPageState {
             decoration: BoxDecoration(
               color: AppColors.spSurface,
               borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -430,12 +410,12 @@ extension _CheckInStepPlate on _CheckInPageState {
                   children: [
                     InkWell(
                       onTap: _showPlateEditDialog,
-                      borderRadius: BorderRadius.circular(14),
+                      borderRadius: BorderRadius.circular(AppRadius.lg),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: AppColors.spTint2,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(AppRadius.lg),
                         ),
                         child: Row(
                           children: const [
@@ -444,7 +424,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             Text(
                               'Koreksi Manual',
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spPrimary,
                               ),
@@ -464,15 +444,8 @@ extension _CheckInStepPlate on _CheckInPageState {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   decoration: BoxDecoration(
                     color: const Color(0xFF213145),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                     border: Border.all(color: const Color(0xFF334155)),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.2),
-                        blurRadius: 4,
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
                   ),
                   child: Center(
                     child: Text(
@@ -495,7 +468,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   decoration: BoxDecoration(
                     color: AppColors.spTint1,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(AppRadius.md),
                   ),
                   child: Row(
                     children: [
@@ -530,7 +503,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                             const Text(
                               'QR KTM berhasil dibaca',
                               style: TextStyle(
-                                fontSize: 11,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.spInk2,
                               ),
@@ -610,7 +583,7 @@ extension _CheckInStepPlate on _CheckInPageState {
                 child: Text(
                   'Foto plat diambil langsung dari kamera. Tekan Koreksi Manual bila hasil foto kurang jelas atau plat perlu diubah.',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: AppColors.spInk2,
                     height: 1.4,
                   ),

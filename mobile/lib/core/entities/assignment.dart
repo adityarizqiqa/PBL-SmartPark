@@ -1,3 +1,4 @@
+import '../utils/formatters.dart';
 class Assignment {
   final int id;
   final int shiftId;
@@ -23,10 +24,10 @@ class Assignment {
       shiftId: json['shift_id'] as int,
       officerId: json['officer_id'] as int,
       officerName: json['officer_name'] as String,
-      joinedAt: DateTime.parse(json['joined_at'] as String),
+      joinedAt: Formatters.parseServer(json['joined_at'] as String),
       leftAt: json['left_at'] == null
           ? null
-          : DateTime.parse(json['left_at'] as String),
+          : Formatters.parseServer(json['left_at'] as String),
       leftNote: json['left_note'] as String?,
     );
   }

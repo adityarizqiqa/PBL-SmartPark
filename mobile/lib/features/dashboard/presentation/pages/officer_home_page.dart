@@ -56,8 +56,8 @@ class OfficerHomePage extends ConsumerWidget {
                       tooltip: 'Keluar',
                       padding: EdgeInsets.zero,
                       constraints: const BoxConstraints(
-                        minWidth: 32,
-                        minHeight: 32,
+                        minWidth: 44,
+                        minHeight: 44,
                       ),
                     ),
                   ),
@@ -137,12 +137,12 @@ class OfficerHomePage extends ConsumerWidget {
                           const SizedBox(height: 12),
                           ProfileCard(identity: identity),
                           const SizedBox(height: AppSpacing.md),
-                          const SectionTitle(title: 'AKSI CEPAT GERBANG'),
+                          const SectionTitle(title: 'Aksi cepat gerbang'),
                           GateActionCard.checkIn(onTap: onOpenCheckIn),
                           const SizedBox(height: 10),
                           GateActionCard.checkOut(onTap: onOpenCheckOut),
                           const SizedBox(height: AppSpacing.md),
-                          const SectionTitle(title: 'STATISTIK OPERASIONAL'),
+                          const SectionTitle(title: 'Statistik operasional'),
                           if (state.summary != null)
                             OperationalStats(
                               summary: state.summary!,

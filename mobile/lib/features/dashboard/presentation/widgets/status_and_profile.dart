@@ -16,14 +16,7 @@ class StatusBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.spTint1,
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -48,7 +41,7 @@ class StatusBar extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w600,
                       color: AppColors.spPrimary700,
                     ),
@@ -66,7 +59,7 @@ class StatusBar extends StatelessWidget {
               Text(
                 'Terhubung',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 13,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.spInk2,
@@ -95,13 +88,6 @@ class ProfileCard extends StatelessWidget {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,8 +102,8 @@ class ProfileCard extends StatelessWidget {
                   children: [
                     _Chip(
                       icon: Icons.local_parking_rounded,
-                      label: identity.areaCode.isEmpty ? '—' : identity.shortLabel,
-                      background: AppColors.spTint4,
+                      label: identity.areaCode.isEmpty ? '-' : identity.shortLabel,
+                      background: AppColors.spTint3,
                       foreground: AppColors.spPrimary700,
                     ),
                     const _Chip(
@@ -153,7 +139,7 @@ class ProfileCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: AppColors.spInk3,
                         ),
@@ -201,7 +187,7 @@ class _Chip extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              fontSize: 10,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: foreground,
             ),
@@ -224,19 +210,8 @@ class _Avatar extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [AppColors.spPrimary, AppColors.spPrimary700],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.spPrimary.withValues(alpha: 0.25),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
-              ),
-            ],
+            color: AppColors.spPrimary,
+            borderRadius: BorderRadius.circular(AppRadius.lg),
           ),
           child: const Center(
             child: Icon(Icons.person_rounded, color: Colors.white, size: 28),

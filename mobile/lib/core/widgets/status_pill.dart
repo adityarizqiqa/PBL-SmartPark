@@ -54,7 +54,7 @@ class StatusPill extends StatelessWidget {
       PillTone.success => (AppColors.spSuccessBg, AppColors.spSuccessInk),
       PillTone.warning => (AppColors.spWarnBg, AppColors.spWarn),
       PillTone.danger => (AppColors.spDangerBg, AppColors.spDangerInk),
-      PillTone.info => (AppColors.spInfoBg, AppColors.spPrimary600),
+      PillTone.info => (AppColors.spTint1, AppColors.spPrimary600),
       PillTone.neutral => (AppColors.spNeutralBg, AppColors.spSlate),
     };
 

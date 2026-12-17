@@ -79,13 +79,6 @@ class AppBottomNav extends StatelessWidget {
         border: const Border(
           top: BorderSide(color: AppColors.spBorder, width: 1),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, -2),
-          ),
-        ],
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(AppRadius.md),
         ),
@@ -97,11 +90,11 @@ class AppBottomNav extends StatelessWidget {
         selectedItemColor: AppColors.spPrimary,
         unselectedItemColor: AppColors.spInk3,
         selectedLabelStyle: const TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
         ),
         unselectedLabelStyle: const TextStyle(
-          fontSize: 11,
+          fontSize: 13,
           fontWeight: FontWeight.w500,
         ),
         type: BottomNavigationBarType.fixed,

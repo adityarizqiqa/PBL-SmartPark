@@ -1,4 +1,5 @@
 import 'assignment.dart';
+import '../utils/formatters.dart';
 
 class Shift {
   final int id;
@@ -26,10 +27,10 @@ class Shift {
       id: json['id'] as int,
       parkingAreaId: json['parking_area_id'] as int,
       areaName: json['area_name'] as String,
-      startedAt: DateTime.parse(json['started_at'] as String),
+      startedAt: Formatters.parseServer(json['started_at'] as String),
       endedAt: json['ended_at'] == null
           ? null
-          : DateTime.parse(json['ended_at'] as String),
+          : Formatters.parseServer(json['ended_at'] as String),
       endNote: json['end_note'] as String?,
       isOpen: json['is_open'] as bool,
       assignments: ((json['assignments'] as List?) ?? const [])
@@ -39,7 +40,7 @@ class Shift {
   }
 }
 
-/// Respons `POST /api/shifts/join` — token penugasan jaga.
+/// Respons `POST /api/shifts/join`: token penugasan jaga.
 class ShiftLogin {
   final String token;
   final Assignment assignment;

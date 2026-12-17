@@ -25,7 +25,7 @@ final hasSessionProvider = Provider<bool>((ref) {
 ///
 /// WAJIB dipanggil setelah sesi baru tersimpan (login berhasil): controller
 /// berumur aplikasi dibangun ulang malas lalu mengambil ulang data dengan
-/// token baru. JANGAN dipanggil saat logout — `build()` tiap controller
+/// token baru. JANGAN dipanggil saat logout: `build()` tiap controller
 /// langsung mengambil data, sehingga invalidate tanpa sesi aktif hanya
 /// meracuni state dengan galat 401 untuk login berikutnya.
 void resetSessionScopedState(Ref ref) {

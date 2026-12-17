@@ -2,7 +2,7 @@ import '../../../../../core/entities/shift.dart';
 
 /// Kontrak pengelolaan shift jaga.
 abstract class ShiftRepository {
-  /// `GET /api/shifts` — hanya shift terbuka bila [openOnly].
+  /// `GET /api/shifts`: hanya shift terbuka bila [openOnly].
   Future<List<Shift>> fetchShifts({bool openOnly = false});
 
   /// `POST /api/shifts/open`.

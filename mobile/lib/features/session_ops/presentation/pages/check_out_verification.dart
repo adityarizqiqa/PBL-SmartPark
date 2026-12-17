@@ -7,15 +7,8 @@ extension _CheckOutVerification on _CheckOutPageState {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isMatched ? AppColors.spTint5 : AppColors.spDangerBg,
+        color: isMatched ? AppColors.spTint3 : AppColors.spDangerBg,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,14 +19,6 @@ extension _CheckOutVerification on _CheckOutPageState {
             decoration: BoxDecoration(
               color: isMatched ? AppColors.spPrimary600 : AppColors.spDanger,
               borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: (isMatched ? AppColors.spPrimary600 : AppColors.spDanger)
-                      .withValues(alpha: 0.25),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Icon(
               isMatched ? Icons.shield_rounded : Icons.gpp_bad_rounded,
@@ -63,7 +48,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       ? 'Plat kendaraan keluar sesuai dengan data rekaman saat check-in.'
                       : 'Karakter plat nomor keluar berbeda dengan rekaman check-in. Perlu verifikasi manual petugas.',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     height: 1.35,
                     color: isMatched ? AppColors.spPrimary800 : AppColors.spDangerInk,
                   ),
@@ -82,13 +67,6 @@ extension _CheckOutVerification on _CheckOutPageState {
       decoration: BoxDecoration(
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -108,7 +86,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12,
+                          fontSize: 14,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.5,
                           color: AppColors.spPrimary,
@@ -128,7 +106,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                 child: const Text(
                   'Kamera HP',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spInk2,
                   ),
@@ -163,7 +141,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.spPrimary600,
                               ),
@@ -173,7 +151,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                           Text(
                             _checkInTime,
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk2,
                             ),
@@ -246,7 +224,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                             const Text(
                               'Plat Check-In',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: Color(0xFFCBDBF5),
                                 letterSpacing: 0.5,
                               ),
@@ -294,7 +272,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                fontSize: 10,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w800,
                                 color: _isPlateMatched ? AppColors.spPrimary : AppColors.spDangerInk,
                               ),
@@ -304,7 +282,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                           Text(
                             _checkOutTime,
                             style: const TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.spInk2,
                             ),
@@ -313,7 +291,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       ),
                       const SizedBox(height: 6),
 
-                      // Egress Photo Preview — kamera inline, mirip check-in.
+                      // Egress Photo Preview: kamera inline, mirip check-in.
                       Container(
                         height: 200,
                         clipBehavior: Clip.antiAlias,
@@ -347,7 +325,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                   _outCamError!,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 14,
                                     color: Colors.white.withValues(alpha: 0.8),
                                     height: 1.4,
                                   ),
@@ -369,7 +347,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                       Text(
                                         'Menyiapkan kamera…',
                                         style: TextStyle(
-                                          fontSize: 12,
+                                          fontSize: 14,
                                           color: Colors.white54,
                                         ),
                                       ),
@@ -397,7 +375,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                     Text(
                                       'Foto Saat Keluar',
                                       style: TextStyle(
-                                        fontSize: 9,
+                                        fontSize: 11,
                                         fontWeight: FontWeight.w600,
                                         color: Colors.white,
                                       ),
@@ -413,10 +391,10 @@ extension _CheckOutVerification on _CheckOutPageState {
                               right: 8,
                               child: InkWell(
                                 onTap: () => unawaited(_toggleOutTorch()),
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(AppRadius.xl),
                                 child: Container(
-                                  width: 38,
-                                  height: 38,
+                                  width: 44,
+                                  height: 44,
                                   decoration: BoxDecoration(
                                     color: _outTorchOn
                                         ? Colors.amber.withValues(alpha: 0.3)
@@ -434,7 +412,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                               ),
                             ),
 
-                            // Status (tengah bawah) — teks pendek + ellipsis agar tidak overflow.
+                            // Status (tengah bawah): teks pendek + ellipsis agar tidak overflow.
                             Positioned(
                               bottom: 10,
                               left: 10,
@@ -458,7 +436,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 10,
+                                      fontSize: 12,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.spInk,
                                     ),
@@ -516,7 +494,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                             const Text(
                               'Plat Check-Out',
                               style: TextStyle(
-                                fontSize: 9,
+                                fontSize: 11,
                                 color: Color(0xFFCBDBF5),
                                 letterSpacing: 0.5,
                               ),
@@ -571,13 +549,6 @@ extension _CheckOutVerification on _CheckOutPageState {
       decoration: BoxDecoration(
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -609,13 +580,13 @@ extension _CheckOutVerification on _CheckOutPageState {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: AppColors.spTint5,
+                  color: AppColors.spTint3,
                   borderRadius: BorderRadius.circular(AppRadius.pill),
                 ),
                 child: Text(
                   _sessionId,
                   style: const TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spPrimary800,
                   ),
@@ -657,13 +628,6 @@ extension _CheckOutVerification on _CheckOutPageState {
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: AppColors.spDanger.withValues(alpha: 0.3)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -688,7 +652,7 @@ extension _CheckOutVerification on _CheckOutPageState {
           const SizedBox(height: 6),
           const Text(
             'Plat berbeda dengan rekaman check-in. Untuk pelepasan manual, KTM wajib dicentang pada langkah di bawah dan catatan verifikasi fisik wajib diisi.',
-            style: TextStyle(fontSize: 12, color: AppColors.spInk2),
+            style: TextStyle(fontSize: 14, color: AppColors.spInk2),
           ),
           const SizedBox(height: 12),
           TextField(
@@ -696,7 +660,7 @@ extension _CheckOutVerification on _CheckOutPageState {
             maxLines: 3,
             decoration: InputDecoration(
               hintText: 'Tuliskan catatan verifikasi (contoh: STNK asli cocok dengan NIM, plat belakang pudar)...',
-              hintStyle: const TextStyle(fontSize: 12, color: AppColors.spInk4),
+              hintStyle: const TextStyle(fontSize: 14, color: AppColors.spInk4),
               filled: true,
               fillColor: AppColors.spTint1,
               border: OutlineInputBorder(
@@ -713,29 +677,22 @@ extension _CheckOutVerification on _CheckOutPageState {
   Widget _buildActionControls() {
     return Column(
       children: [
-        // KTM Inspection Checkbox Card — satu pintu wajib untuk semua sukses.
+        // KTM Inspection Checkbox Card: satu pintu wajib untuk semua sukses.
         InkWell(
           onTap: () {
             rebuild(() {
               _ktmChecked = !_ktmChecked;
             });
           },
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(AppRadius.lg),
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: AppColors.spSurface,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppRadius.lg),
               border: const Border.fromBorderSide(
                 BorderSide(color: AppColors.spBorderMid),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
-                ),
-              ],
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -767,7 +724,7 @@ extension _CheckOutVerification on _CheckOutPageState {
                       Text(
                         'Pastikan KTM yang ditunjukkan sesuai dengan mahasiswa sebelum menyelesaikan Check-Out.',
                         style: TextStyle(
-                          fontSize: 13,
+                          fontSize: 15,
                           color: AppColors.spInk2,
                           height: 1.35,
                         ),
@@ -782,7 +739,7 @@ extension _CheckOutVerification on _CheckOutPageState {
 
         const SizedBox(height: 12),
 
-        // Confirm Button — satu pintu: enabled selama ada sesi & tidak submit.
+        // Confirm Button: satu pintu: enabled selama ada sesi & tidak submit.
         ElevatedButton.icon(
           onPressed: (_session != null && !_isSubmitting)
               ? _handleConfirmCheckOut
@@ -794,7 +751,7 @@ extension _CheckOutVerification on _CheckOutPageState {
             disabledForegroundColor: Colors.white70,
             elevation: _ktmChecked ? 2 : 0,
             minimumSize: const Size.fromHeight(56),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.lg)),
           ),
           icon: _isSubmitting
               ? const SizedBox(
@@ -825,12 +782,12 @@ extension _CheckOutVerification on _CheckOutPageState {
                   foregroundColor: AppColors.spDanger,
                   side: const BorderSide(color: AppColors.spDanger),
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
                 ),
                 icon: const Icon(Icons.cancel_outlined, size: 16),
                 label: const Text(
                   'Tolak Keluar',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                 ),
               ),
             ),
@@ -842,12 +799,12 @@ extension _CheckOutVerification on _CheckOutPageState {
                   foregroundColor: AppColors.spWarnInk,
                   side: const BorderSide(color: AppColors.spWarn),
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.md)),
                 ),
                 icon: const Icon(Icons.delete_forever_outlined, size: 16),
                 label: const Text(
                   'Batalkan (Void)',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                 ),
               ),
             ),

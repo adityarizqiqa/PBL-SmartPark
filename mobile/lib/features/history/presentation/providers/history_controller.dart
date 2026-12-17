@@ -8,6 +8,7 @@ import '../../domain/entities/history_filter.dart';
 import '../../domain/entities/history_item.dart';
 import '../../domain/entities/history_page.dart';
 import '../../domain/usecases/get_history_page.dart';
+import '../../../../core/utils/formatters.dart';
 
 final getHistoryPageProvider = Provider<GetHistoryPage>((ref) {
   return GetHistoryPage(ref.watch(historyRepositoryProvider));
@@ -89,8 +90,8 @@ class HistoryState {
 
 /// Sama hari pada zona lokal (bukan UTC), karena riwayat ditampilkan per hari.
 bool _sameLocalDay(DateTime a, DateTime b) {
-  final la = a.toLocal();
-  final lb = b.toLocal();
+  final la = Formatters.toWib(a);
+  final lb = Formatters.toWib(b);
   return la.year == lb.year && la.month == lb.month && la.day == lb.day;
 }
 

@@ -30,6 +30,7 @@ class Endpoints {
   static const String checkIn = '/api/sessions/check-in';
   static const String dashboard = '/api/sessions/dashboard';
   static const String activeSessions = '/api/sessions/active';
+  static const String occupancy = '/api/sessions/occupancy';
   static const String history = '/api/sessions/history';
   static const String historyMeta = '/api/sessions/history/meta';
   static const String lookup = '/api/sessions/lookup';

@@ -17,13 +17,6 @@ class BrandingHeader extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.spPrimary,
             borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 6,
-                offset: const Offset(0, 3),
-              ),
-            ],
           ),
           child: const Center(
             child: Icon(Icons.directions_car, size: 32, color: Colors.white),

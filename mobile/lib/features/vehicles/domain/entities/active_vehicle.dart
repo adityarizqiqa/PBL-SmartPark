@@ -1,3 +1,4 @@
+import '../../../../core/utils/formatters.dart';
 /// Baris daftar kendaraan yang masih parkir.
 ///
 /// `durationMinutes` dihitung backend saat dibaca, bukan disimpan.
@@ -27,7 +28,7 @@ class ActiveVehicle {
       id: json['id'] as int,
       nim: json['nim'] as String,
       plateIn: json['plate_in'] as String,
-      checkedInAt: DateTime.parse(json['checked_in_at'] as String),
+      checkedInAt: Formatters.parseServer(json['checked_in_at'] as String),
       durationMinutes: json['duration_minutes'] as int,
       areaId: json['area_id'] as int,
       areaName: json['area_name'] as String,

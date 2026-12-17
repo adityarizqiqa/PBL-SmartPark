@@ -16,6 +16,7 @@ import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/error_banner.dart';
 import '../../../../core/widgets/page_app_bar.dart';
 import 'check_out_page.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Pintu masuk check-out: kamera langsung terbuka untuk memindai plat.
 ///
@@ -401,13 +402,6 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
       decoration: BoxDecoration(
         color: AppColors.spSurface,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -421,7 +415,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                 child: Text(
                   'SCAN PLAT KELUAR',
                   style: TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.5,
                     color: AppColors.spPrimary,
@@ -431,7 +425,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
               Text(
                 'ALPR',
                 style: TextStyle(
-                  fontSize: 10,
+                  fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppColors.spInk2,
                 ),
@@ -444,7 +438,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: const Color(0xFF213145),
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(AppRadius.md),
             ),
             child: Stack(
               fit: StackFit.expand,
@@ -472,7 +466,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                       _camError!,
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontSize: 12,
+                        fontSize: 14,
                         color: Colors.white.withValues(alpha: 0.8),
                         height: 1.4,
                       ),
@@ -491,7 +485,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                         SizedBox(height: 8),
                         Text(
                           'Menyiapkan kamera…',
-                          style: TextStyle(fontSize: 12, color: Colors.white54),
+                          style: TextStyle(fontSize: 14, color: Colors.white54),
                         ),
                       ],
                     ),
@@ -515,7 +509,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                         Text(
                           _previewing ? 'Foto Scan' : 'Kamera Live',
                           style: const TextStyle(
-                            fontSize: 9,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                           ),
@@ -530,10 +524,10 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                     right: 8,
                     child: InkWell(
                       onTap: () => unawaited(_toggleTorch()),
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(AppRadius.xl),
                       child: Container(
-                        width: 38,
-                        height: 38,
+                        width: 44,
+                        height: 44,
                         decoration: BoxDecoration(
                           color: _torchOn
                               ? Colors.amber.withValues(alpha: 0.3)
@@ -568,7 +562,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 12,
+                            fontSize: 14,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'monospace',
                             color: AppColors.spInk,
@@ -610,7 +604,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
           const Text(
             'Arahkan kamera ke plat kendaraan, lalu tekan Scan Plat. '
             'Deteksi plat memakai model yang sama dengan check-in.',
-            style: TextStyle(fontSize: 11, color: AppColors.spInk3, height: 1.35),
+            style: TextStyle(fontSize: 13, color: AppColors.spInk3, height: 1.35),
           ),
         ],
       ),
@@ -622,7 +616,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.spSurface,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         border: Border.all(color: AppColors.spBorder),
       ),
       child: Column(
@@ -636,7 +630,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                 child: Text(
                   'Cari Manual',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColors.spInk,
                   ),
@@ -648,7 +642,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
           const Text(
             'Plat tidak terbaca atau kandidat tidak cocok? Ketik plat '
             'kendaraan untuk mencari di semua sesi yang masih aktif.',
-            style: TextStyle(fontSize: 11, color: AppColors.spInk3, height: 1.35),
+            style: TextStyle(fontSize: 13, color: AppColors.spInk3, height: 1.35),
           ),
           const SizedBox(height: 10),
           Row(
@@ -660,10 +654,10 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                   decoration: InputDecoration(
                     labelText: 'Plat Nomor',
                     labelStyle: const TextStyle(
-                        fontSize: 12, color: AppColors.spInk3),
+                        fontSize: 14, color: AppColors.spInk3),
                     hintText: 'Contoh: N 1234 ABC',
                     hintStyle: const TextStyle(
-                        fontSize: 12, color: AppColors.spInk4),
+                        fontSize: 14, color: AppColors.spInk4),
                     filled: true,
                     fillColor: AppColors.spTint1,
                     isDense: true,
@@ -692,7 +686,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                 ),
                 child: const Text(
                   'Cari',
-                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                 ),
               ),
             ],
@@ -722,7 +716,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                 child: Text(
                   'Plat Mirip Ditemukan (${_candidates.length} kandidat)',
                   style: const TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: AppColors.spWarnInk,
                   ),
@@ -750,7 +744,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                         Text(
                           candidate.plateIn,
                           style: const TextStyle(
-                            fontSize: 13,
+                            fontSize: 15,
                             fontWeight: FontWeight.w800,
                             fontFamily: 'monospace',
                             color: AppColors.spInk,
@@ -763,7 +757,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                              fontSize: 10, color: AppColors.spInk3),
+                              fontSize: 12, color: AppColors.spInk3),
                         ),
                       ],
                     ),
@@ -780,12 +774,12 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
                           horizontal: 10, vertical: 4),
                       minimumSize: const Size(60, 32),
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(6)),
+                          borderRadius: BorderRadius.circular(AppRadius.sm)),
                     ),
                     child: const Text(
                       'Pilih',
                       style: TextStyle(
-                          fontSize: 11, fontWeight: FontWeight.w700),
+                          fontSize: 13, fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -794,7 +788,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
           }),
           const Text(
             'Bukan kendaraan yang dimaksud? Cari manual lewat plat di atas.',
-            style: TextStyle(fontSize: 10, color: AppColors.spWarnInk),
+            style: TextStyle(fontSize: 12, color: AppColors.spWarnInk),
           ),
         ],
       ),
@@ -805,8 +799,8 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.spInfoBg,
-        borderRadius: BorderRadius.circular(10),
+        color: AppColors.spTint1,
+        borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: AppColors.spTint3),
       ),
       child: Row(
@@ -818,7 +812,7 @@ class _CheckOutScanPageState extends ConsumerState<CheckOutScanPage>
           Expanded(
             child: Text(
               message,
-              style: const TextStyle(fontSize: 12, color: AppColors.spInk2),
+              style: const TextStyle(fontSize: 14, color: AppColors.spInk2),
             ),
           ),
         ],

@@ -2,19 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../../core/entities/area.dart';
-import '../../../../../core/entities/shift.dart';
 import '../../../../../core/session/officer_identity.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_theme.dart';
 import '../../../../../core/widgets/error_banner.dart';
 import '../../../../../core/widgets/spv_app_bar.dart';
 import '../providers/supervisor_home_controller.dart';
 
-/// Beranda Pengawas (SPV)
-/// Hub for the supervisor console: Lahan & Shift, dan Petugas.
+/// Beranda Pengawas: pintu masuk konsol dan ringkasan operasional.
 ///
-/// Ringkasan operasional diambil dari backend (`/api/areas` dan
-/// `/api/shifts?open_only=true`) memakai token pengawas. Elemen yang tidak
-/// punya padanan backend tetap statis.
+/// Semua angka berasal dari backend (`/api/areas`, `/api/shifts`, dan
+/// `/api/sessions/occupancy`). Kapasitas hanya dihitung bila pengawas sudah
+/// mengisinya per lahan.
 class SupervisorHomePage extends ConsumerStatefulWidget {
   const SupervisorHomePage({
     super.key,
@@ -34,12 +33,12 @@ class SupervisorHomePage extends ConsumerStatefulWidget {
 class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
   SupervisorHomeState get _state => ref.watch(supervisorHomeControllerProvider);
   List<Area> get _areas => _state.areas;
-  List<Shift> get _openShifts => _state.openShifts;
   bool get _loading => _state.isLoading;
   String? get _error => _state.failure?.message;
+  String? get _occupancyError => _state.occupancyError;
 
   OfficerIdentity? get _identity => ref.watch(officerIdentityProvider);
-  String get _name => _identity?.name ?? 'Pengawas (SPV)';
+  String get _name => _identity?.name ?? 'Pengawas';
 
   Future<void> _load() =>
       ref.read(supervisorHomeControllerProvider.notifier).refresh();
@@ -68,14 +67,13 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _buildProfileCard(),
-                          const SizedBox(height: 16),
-                          _buildConsoleSection(context),
-                          const SizedBox(height: 16),
-                          _buildStatsSection(),
-                          const SizedBox(height: 16),
-                          _buildNote(),
-                          const SizedBox(height: 16),
+                          _buildIdentity(),
+                          const SizedBox(height: 20),
+                          _buildMenu(),
+                          const SizedBox(height: 20),
+                          _buildSummary(),
+                          const SizedBox(height: 20),
+                          _buildCapacity(),
                         ],
                       ),
                     ),
@@ -89,145 +87,36 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
     );
   }
 
-  Widget _buildProfileCard() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.spSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
+  Widget _buildIdentity() {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.spTint3,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: const [
-                          Icon(
-                            Icons.assignment_ind_outlined,
-                            size: 12,
-                            color: AppColors.spPrimary700,
-                          ),
-                          SizedBox(width: 4),
-                          Text(
-                            'KONSOL PENGAWAS',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.3,
-                              color: AppColors.spPrimary700,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _name,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.3,
-                    color: AppColors.spPrimary,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.verified_user_outlined,
-                      size: 14,
-                      color: AppColors.spInk3,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        'Pengawas (SPV)',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.spInk3,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+          Text(
+            _name,
+            style: const TextStyle(
+              fontSize: 22,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.4,
+              color: AppColors.spInk,
             ),
           ),
-          const SizedBox(width: 12),
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                width: 52,
-                height: 52,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [AppColors.spPrimary, AppColors.spPrimary700],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.spPrimary.withValues(alpha: 0.25),
-                      blurRadius: 6,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: const Center(
-                  child: Icon(
-                    Icons.manage_accounts_rounded,
-                    color: Colors.white,
-                    size: 28,
-                  ),
-                ),
+          const SizedBox(height: 4),
+          Row(
+            children: const [
+              Icon(
+                Icons.verified_user_outlined,
+                size: 14,
+                color: AppColors.spInk3,
               ),
-              Positioned(
-                bottom: -2,
-                right: -2,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: AppColors.spPrimary600,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 1.5),
-                  ),
-                  child: const Center(
-                    child: Icon(Icons.check, color: Colors.white, size: 11),
-                  ),
+              SizedBox(width: 4),
+              Text(
+                'Pengawas',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: AppColors.spInk3,
                 ),
               ),
             ],
@@ -237,224 +126,165 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
     );
   }
 
-  Widget _buildConsoleSection(BuildContext context) {
+  Widget _sectionLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 8),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w700,
+          color: AppColors.spInk,
+        ),
+      ),
+    );
+  }
+
+  Widget _panel({required Widget child}) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: AppColors.spSurface,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.spBorder),
+      ),
+      child: child,
+    );
+  }
+
+  Widget _divider() => const Divider(
+        height: 1,
+        thickness: 1,
+        color: AppColors.spBorder,
+      );
+
+  Widget _buildMenu() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 4, bottom: 8),
-          child: Text(
-            'KONSOL PENGAWAS',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: AppColors.spPrimary,
-            ),
+        _sectionLabel('Menu'),
+        _panel(
+          child: Column(
+            children: [
+              _menuRow(
+                icon: Icons.map_outlined,
+                title: 'Lahan & Shift',
+                subtitle: 'Lahan, shift jaga berjalan, dan riwayatnya',
+                onTap: widget.onOpenAreas,
+              ),
+              _divider(),
+              _menuRow(
+                icon: Icons.groups_outlined,
+                title: 'Kelola Petugas',
+                subtitle: 'Akun petugas gerbang dan pengawas',
+                onTap: widget.onOpenOfficers,
+              ),
+            ],
           ),
-        ),
-        _buildConsoleCard(
-          context: context,
-          title: 'Lahan & Shift',
-          subtitle: 'Lahan, shift jaga berjalan & riwayatnya',
-          icon: Icons.map_rounded,
-          colors: const [AppColors.spPrimary, AppColors.spPrimary700],
-          onTap: widget.onOpenAreas,
-        ),
-        const SizedBox(height: 10),
-        _buildConsoleCard(
-          context: context,
-          title: 'Kelola Petugas',
-          subtitle: 'Akun petugas gerbang & pengawas',
-          icon: Icons.groups_rounded,
-          colors: const [AppColors.spPrimary600, AppColors.spPrimary800],
-          onTap: widget.onOpenOfficers,
         ),
       ],
     );
   }
 
-  Widget _buildConsoleCard({
-    required BuildContext context,
+  Widget _menuRow({
+    required IconData icon,
     required String title,
     required String subtitle,
-    required IconData icon,
-    required List<Color> colors,
     required VoidCallback onTap,
   }) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: Ink(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: colors,
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: colors.first.withValues(alpha: 0.25),
-                blurRadius: 8,
-                offset: const Offset(0, 3),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Icon(icon, size: 22, color: AppColors.spPrimary),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.spInk,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.spInk3,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: AppColors.spInk3,
               ),
             ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            child: Row(
-              children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Center(
-                    child: Icon(icon, color: Colors.white, size: 24),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0.2,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 13,
-                          color: Colors.white70,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.arrow_forward_ios_rounded,
-                      color: Colors.white,
-                      size: 14,
-                    ),
-                  ),
-                ),
-              ],
-            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildStatsSection() {
-    final total = _areas.length;
+  Widget _buildSummary() {
     final active = _areas.where((area) => area.isActive).length;
-    final running = _openShifts.length;
-
+    final running = _state.runningShifts;
     String value(int count) => _loading ? '…' : '$count';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Padding(
-          padding: EdgeInsets.only(left: 4, bottom: 8),
-          child: Text(
-            'RINGKASAN OPERASIONAL',
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: AppColors.spPrimary,
-            ),
-          ),
-        ),
+        _sectionLabel('Ringkasan'),
         if (_error != null) ...[
           ErrorBanner(message: _error!, onRetry: _load),
           const SizedBox(height: 10),
         ],
-        Row(
-          children: [
-            Expanded(
-              child: _buildStatCard(
-                label: 'Lahan',
-                value: value(total),
-                valueColor: AppColors.spPrimary,
+        _panel(
+          child: Row(
+            children: [
+              Expanded(
+                child: _summaryItem('Lahan', value(_areas.length)),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _buildStatCard(
-                label: 'Aktif',
-                value: value(active),
-                valueColor: AppColors.spSuccessInk,
+              Container(width: 1, height: 40, color: AppColors.spBorder),
+              Expanded(child: _summaryItem('Aktif', value(active))),
+              Container(width: 1, height: 40, color: AppColors.spBorder),
+              Expanded(
+                child: _summaryItem('Shift berjalan', value(running)),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: _buildStatCard(
-                label: 'Shift Berjalan',
-                value: value(running),
-                valueColor: AppColors.spPrimary600,
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildStatCard({
-    required String label,
-    required String value,
-    required Color valueColor,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.spSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.spBorder),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
-            blurRadius: 4,
-            offset: const Offset(0, 1),
-          ),
-        ],
-      ),
+  Widget _summaryItem(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             value,
-            style: TextStyle(
-              fontSize: 24,
+            style: const TextStyle(
+              fontSize: 22,
               fontWeight: FontWeight.w800,
-              letterSpacing: -0.5,
-              color: valueColor,
+              letterSpacing: -0.4,
+              color: AppColors.spPrimary,
             ),
           ),
           const SizedBox(height: 2),
@@ -463,7 +293,7 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.spInk3,
             ),
@@ -473,40 +303,108 @@ class _SupervisorHomePageState extends ConsumerState<SupervisorHomePage> {
     );
   }
 
-  Widget _buildNote() {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.spSurface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.spBorder),
-      ),
-      child: Row(
+  Widget _buildCapacity() {
+    final activeAreas = _areas.where((area) => area.isActive).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _sectionLabel('Kapasitas lahan'),
+        _panel(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: _occupancyError != null
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      'Kapasitas lahan tidak tersedia: $_occupancyError',
+                      style: const TextStyle(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: AppColors.spInk3,
+                      ),
+                    ),
+                  )
+                : activeAreas.isEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Text(
+                          _loading
+                              ? 'Memuat kapasitas…'
+                              : 'Belum ada lahan aktif.',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.spInk3,
+                          ),
+                        ),
+                      )
+                    : Column(
+                        children: [
+                          for (var i = 0; i < activeAreas.length; i++) ...[
+                            if (i > 0) _divider(),
+                            _occupancyRow(activeAreas[i]),
+                          ],
+                        ],
+                      ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _occupancyRow(Area area) {
+    final parked = _state.parkedIn(area.id);
+    final ratio = _state.occupancyOf(area);
+    final percent = _state.occupancyPercentOf(area);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(
-              color: AppColors.spTint3,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: const Icon(
-              Icons.info_outline,
-              size: 16,
-              color: AppColors.spPrimary700,
-            ),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  '${area.code} · ${area.name}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.spInk,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                percent == null ? '-' : '$percent%',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.spPrimary,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          const Expanded(
-            child: Text(
-              'Kelola lahan untuk mengatur titik parkir kampus, lalu buka shift agar petugas dapat mulai mencatat periode jaga di setiap lahan.',
-              style: TextStyle(
-                fontSize: 12,
-                height: 1.45,
-                color: AppColors.spInk2,
+          const SizedBox(height: 6),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.sm),
+            child: LinearProgressIndicator(
+              value: ratio ?? 0,
+              minHeight: 6,
+              backgroundColor: AppColors.spTint2,
+              valueColor: const AlwaysStoppedAnimation<Color>(
+                AppColors.spPrimary,
               ),
             ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            percent == null
+                ? '$parked kendaraan, kapasitas belum diatur'
+                : '$parked dari ${area.capacity} slot terisi',
+            style: const TextStyle(fontSize: 12, color: AppColors.spInk3),
           ),
         ],
       ),

@@ -48,7 +48,7 @@ class SmartParkBrand extends StatelessWidget {
                   ),
                   if (tag != null) ...[
                     const SizedBox(width: AppSpacing.xs),
-                    tag!,
+                    Flexible(child: tag!),
                   ],
                 ],
               ),
@@ -56,7 +56,7 @@ class SmartParkBrand extends StatelessWidget {
                 subtitle,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 12,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.spInk3,
                 ),
@@ -65,30 +65,6 @@ class SmartParkBrand extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// Label kecil "Campus" di samping judul SmartPark.
-class CampusTag extends StatelessWidget {
-  const CampusTag({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
-      decoration: BoxDecoration(
-        color: AppColors.spTint2,
-        borderRadius: BorderRadius.circular(4),
-      ),
-      child: const Text(
-        'Campus',
-        style: TextStyle(
-          fontSize: 9,
-          fontWeight: FontWeight.w700,
-          color: AppColors.spPrimary600,
-        ),
-      ),
     );
   }
 }
@@ -109,8 +85,10 @@ class RolePill extends StatelessWidget {
       ),
       child: Text(
         label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
         style: const TextStyle(
-          fontSize: 9,
+          fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.spPrimary600,
         ),

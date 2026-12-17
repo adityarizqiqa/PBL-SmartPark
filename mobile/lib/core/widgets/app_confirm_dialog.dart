@@ -12,6 +12,7 @@ Future<bool> showAppConfirmDialog(
   required String title,
   required String message,
   String confirmLabel = 'Keluar',
+  IconData icon = Icons.logout_rounded,
 }) async {
   final confirmed = await showDialog<bool>(
     context: context,
@@ -21,8 +22,8 @@ Future<bool> showAppConfirmDialog(
       ),
       title: Row(
         children: [
-          const Icon(
-            Icons.logout_rounded,
+          Icon(
+            icon,
             color: AppColors.spDanger,
             size: 24,
           ),

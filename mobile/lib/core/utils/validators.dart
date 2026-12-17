@@ -1,6 +1,6 @@
 /// Aturan validasi masukan yang dipakai bersama lapisan domain dan form.
 ///
-/// Fungsi mengembalikan pesan galat siap tampil, atau `null` bila lolos —
+/// Fungsi mengembalikan pesan galat siap tampil, atau `null` bila lolos -
 /// bentuk yang langsung diterima `TextFormField.validator`. Aturan di sini
 /// mencerminkan `backend/app/services/plate.py` agar masukan ditolak di klien
 /// sebelum melakukan perjalanan ke server.
